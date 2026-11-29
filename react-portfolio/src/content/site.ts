@@ -12,6 +12,7 @@ export const LINKS = {
   postcard: 'https://laurabenavente.com/lab/postal/',
   arcana: 'https://laurabenavente.com/lab/arcana/',
   camera: 'https://laurabenavente.com/lab/camera/',
+  listeningRoom: 'https://laurabenavente.com/lab/listening-room/',
   golosina: 'https://laurabenaventeserrano.github.io/Golosina/',
 };
 

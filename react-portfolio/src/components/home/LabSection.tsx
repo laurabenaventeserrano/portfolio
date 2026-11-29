@@ -49,6 +49,14 @@ const PASSES: Pass[] = [
     cursor: 'Scatter the dots', video: '/craft/dot-portrait.mp4', poster: '/craft/dot-portrait.jpg',
     label: 'Laura’s portrait drawn in black dots on white. A cursor passes over it, the dots scatter, then drift back into her face.',
   },
+  {
+    // The Listening Room (28 Nov 2026). Textos nuevos, pendientes de Laura. La página vive en lab/listening-room/
+    // (build de ~/Documents/listening-room con --base=/lab/listening-room/).
+    id: 'pass-5', title: 'The Listening Room', sub: 'Vinyl turntable experiment', stack: 'React · Motion · Web Audio · built with Claude Code',
+    href: LINKS.listeningRoom, cta: 'Play a song ↗',
+    cursor: 'Play a song', video: '/craft/tocadiscos-prototype.mp4', poster: '/images/lab-listening-room.jpg',
+    label: 'The Listening Room running: a record is dragged from a pile of sleeves onto a drawn turntable, the tonearm lowers and a 30-second preview plays.',
+  },
 ];
 
 export default function LabSection() {

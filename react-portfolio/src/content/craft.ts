@@ -204,13 +204,17 @@ export const CRAFT: CraftItem[] = [
     size: 'full',
   },
   {
-    // Timelapse de Figma de Tocadiscos (The Listening Room), desde el 00:12 y a 10x (26 Nov 2026). `alt` es texto nuevo, pendiente de Laura.
+    // Recorrido del prototipo de The Listening Room (28 Nov 2026), sustituye al timelapse de Figma
+    // (tocadiscos-timelapse.mp4/.jpg siguen en public/craft/). `alt` es texto nuevo, pendiente de Laura.
     id: 'tocadiscos',
     title: 'The Listening Room',
-    video: '/craft/tocadiscos-timelapse.mp4',
-    image: '/craft/tocadiscos-timelapse.jpg',
-    ratio: '1280 / 698',
-    alt: 'Sped-up screen recording of a Figma file for The Listening Room: a turntable drawn in plan, a shelf of record sleeves, and the play, stop and remove controls refined with Figma\'s AI agent.',
+    // El prototipo compilado vive en lab/listening-room/ (build de ~/Documents/listening-room con --base=/lab/listening-room/).
+    href: 'https://laurabenavente.com/lab/listening-room/',
+    cursor: 'Play a song',
+    video: '/craft/tocadiscos-prototype.mp4',
+    image: '/craft/tocadiscos-prototype.jpg',
+    ratio: '16 / 10',
+    alt: 'Screen recording of The Listening Room prototype: the cursor browses eight record sleeves, drags The Velvet Underground & Nico onto a drawn turntable, the tonearm lowers and the record plays, then Daydream Nation replaces it, is paused, resumed and stopped.',
     size: 'full',
   },
 ];

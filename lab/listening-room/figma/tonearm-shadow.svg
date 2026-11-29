@@ -1,0 +1,10 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="120" height="450" viewBox="0 0 120 450" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Tonearm">
+<path id="Vector" d="M60 24V372" stroke-width="9" stroke-linecap="round" stroke="#3A2A18"/>
+<path id="Vector_2" d="M72 20H48C45.7909 20 44 21.7909 44 24V56C44 58.2091 45.7909 60 48 60H72C74.2091 60 76 58.2091 76 56V24C76 21.7909 74.2091 20 72 20Z" fill="#3A2A18"/>
+<path id="Vector_3" d="M60 112C72.1503 112 82 102.15 82 90C82 77.8497 72.1503 68 60 68C47.8497 68 38 77.8497 38 90C38 102.15 47.8497 112 60 112Z" fill="#3A2A18"/>
+<g id="Tonearm / Counterweight">
+<path id="Vector_4" d="M50.1564 368.699L71.0797 375.497L56.9129 425.57L32.1854 417.536L50.1564 368.699Z" fill="#3A2A18"/>
+</g>
+</g>
+</svg>
