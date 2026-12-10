@@ -37,7 +37,9 @@ export const ENGINEERING: EngineeringItem[] = [
     title: 'Lucide Sync',
     text: 'A Figma plugin that keeps my icon library in sync with Lucide, at 16, 24 and 40 px with the right stroke.',
     tools: 'Figma Plugin API · TypeScript · Claude Code',
-    project: 'lucide-sync',
+    // Abre el código en GitHub (Laura, 10 Dic 2026)
+    href: 'https://github.com/laurabenaventeserrano/lucide-sync',
+    cursor: 'View on GitHub',
     image: '/craft/lucide-sync-media/06-settings-16-24-40.png',
     alt: 'The settings icon at 16, 24 and 40 px.',
   },
