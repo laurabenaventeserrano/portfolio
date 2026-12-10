@@ -48,6 +48,16 @@ for (const [path, page] of Object.entries(seo.pages)) {
   writeFileSync(out, html);
 }
 
+// 404: la app pinta "This page wandered off." en cualquier ruta que no conoce. Netlify lo sirve con estado 404
+// (public/_redirects). Sin canónica ni ficha de Laura, y noindex ya en el HTML, no solo al ejecutar JavaScript.
+{
+  let html = home;
+  html = swap(html, `<title>${HOME.title}</title>`, '<title>Page not found · Laura Benavente</title>');
+  html = swap(html, `<link rel="canonical" href="${seo.site}/" />`, '<meta name="robots" content="noindex" />');
+  html = html.replace(/\s*<script type="application\/ld\+json" data-seo="home">[\s\S]*?<\/script>/, '');
+  writeFileSync('dist/404.html', html);
+}
+
 const urls = Object.keys(seo.pages).map((p) => `  <url><loc>${seo.site}${p}</loc></url>`).join('\n');
 writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
-console.log(`seo-pages: ${Object.keys(seo.pages).length - 1} casos y sitemap.xml`);
+console.log(`seo-pages: ${Object.keys(seo.pages).length - 1} casos, 404.html y sitemap.xml`);
