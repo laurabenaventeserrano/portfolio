@@ -1,97 +1,120 @@
-import { useEffect, useRef, useState, type FocusEvent, type PointerEvent } from 'react';
+import { Fragment, useEffect, useRef } from 'react';
 import { LINKS } from '../../content/site';
-import { usePrefersReducedMotion } from '../../lib/hooks';
+import { gsap, ScrollTrigger } from '../../motion/gsap';
 import '../../styles/quiet-hero.css';
 
 /*
-  HERO (Laura, 26 Nov 2026): sustituye al retrato en puntos.
-  · Los textos son los de siempre, sin cambiar una palabra; solo cambia la forma: Libertinus grande y centrada.
-  · Tres palabras son enlaces. Al pasar por encima (o al llegar con el teclado) flota una vista previa
-    junto al cursor. El texto no se mueve: lo único que se mueve es la vista previa.
-  · En pantallas táctiles no hay vista previa: las palabras son enlaces normales.
-  · Movimiento reducido: la vista previa es la imagen fija y aparece sin seguir al cursor.
+  HERO (Laura, 10 Dic 2026): la energía del hero de tuyo.com.
+  · Un solo párrafo grande, fijo en pantalla mientras se hace scroll: las palabras pasan de gris a tinta una a una.
+  · Entre las palabras, tres miniaturas inclinadas (retrato, timelapse de Figma, Blueprint Camera) que se encienden al llegar.
+  · Solo el H1, sin cambiar una palabra. La frase de los 8+ años ya no va en el hero (Laura, 10 Dic 2026).
+  · Sin JS o con "reducir movimiento": todo el texto en tinta, sin fijar y sin vídeos en marcha.
+  · La versión anterior (vista previa que sigue al cursor) está en el historial de git.
 */
 
-type Preview = { id: string; src?: string; poster: string };
-const PREVIEWS: Preview[] = [
-  // Laura: la foto de About (la misma que ya se ve en la página)
-  { id: 'laura', poster: '/images/laurabenavente.jpeg' },
-  // product designer: el timelapse de Figma en cámara rápida (Laura, 26 Nov 2026)
-  { id: 'designer', src: '/craft/figma-timelapse.mp4', poster: '/craft/figma-timelapse.jpg' },
-  { id: 'engineers', src: '/craft/blueprint-camera-scroll.mp4', poster: '/craft/blueprint-camera-scroll.jpg' },
+type Thing = { id: string; poster: string; src?: string; tilt: number };
+type Token = { text: string; href?: string; thing?: Thing };
+
+const THINGS: Record<string, Thing> = {
+  laura: { id: 'laura', poster: '/images/laurabenavente.jpeg', tilt: -7 },
+  designer: { id: 'designer', src: '/craft/figma-timelapse.mp4', poster: '/craft/figma-timelapse.jpg', tilt: 5 },
+  engineers: { id: 'engineers', src: '/craft/blueprint-camera-scroll.mp4', poster: '/craft/blueprint-camera-scroll.jpg', tilt: -4 },
+};
+
+// H1: cada token es una palabra (o un enlace) que se enciende de una vez
+const TITLE: Token[] = [
+  { text: 'Hello!' }, { text: 'I’m' }, { text: 'Laura', href: '#about' }, { text: '.', thing: THINGS.laura },
+  { text: 'A' }, { text: 'product designer', href: '#work', thing: THINGS.designer },
+  { text: 'who' }, { text: 'engineers', href: '#craft' }, { text: '.', thing: THINGS.engineers },
 ];
 
-export default function QuietHero() {
-  const reduced = usePrefersReducedMotion();
-  const [active, setActive] = useState<string | null>(null);
-  const box = useRef<HTMLDivElement>(null);
-  const vids = useRef<Record<string, HTMLVideoElement | null>>({});
-  const target = useRef({ x: 0, y: 0 });
-  const pos = useRef({ x: 0, y: 0, placed: false });
+// "Hello! I’m Laura." y el retrato ya salen encendidos: quien llega lo lee sin hacer scroll
+const ALWAYS_ON = 4;
 
-  // La vista previa sigue al cursor con un poco de retraso (suave, sin rebote)
-  useEffect(() => {
-    if (!active) { pos.current.placed = false; return; }
-    let raf = 0;
-    const tick = () => {
-      const p = pos.current, t = target.current;
-      if (!p.placed || reduced) { p.x = t.x; p.y = t.y; p.placed = true; }
-      else { p.x += (t.x - p.x) * 0.16; p.y += (t.y - p.y) * 0.16; }
-      if (box.current) box.current.style.transform = `translate3d(${p.x}px, ${p.y}px, 0)`;
-      raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [active, reduced]);
+function Word({ t }: { t: Token }) {
+  return t.href ? <a href={t.href} className="say__w say__link">{t.text}</a> : <span className="say__w">{t.text}</span>;
+}
 
-  // Solo se reproduce el vídeo de la palabra activa
-  useEffect(() => {
-    Object.entries(vids.current).forEach(([id, v]) => {
-      if (!v) return;
-      if (id === active && !reduced) { v.muted = true; v.play().catch(() => {}); }
-      else v.pause();
-    });
-  }, [active, reduced]);
-
-  const enter = (id: string) => (e: PointerEvent<HTMLAnchorElement>) => {
-    if (e.pointerType !== 'mouse') return;
-    target.current = { x: e.clientX, y: e.clientY };
-    setActive(id);
-  };
-  const move = (e: PointerEvent<HTMLAnchorElement>) => { target.current = { x: e.clientX, y: e.clientY }; };
-  const focus = (id: string) => (e: FocusEvent<HTMLAnchorElement>) => {
-    if (!e.currentTarget.matches(':focus-visible')) return;
-    const r = e.currentTarget.getBoundingClientRect();
-    target.current = { x: r.left + r.width / 2, y: r.top };
-    setActive(id);
-  };
-  const leave = () => setActive(null);
-  const word = (id: string, href: string, text: string) => (
-    <a href={href} className="hero-q__link" onPointerEnter={enter(id)} onPointerMove={move} onPointerLeave={leave}
-      onFocus={focus(id)} onBlur={leave}>{text}</a>
+function ThingChip({ t }: { t: Thing }) {
+  return (
+    <span className="say__thing" data-thing={t.id} style={{ ['--tilt' as string]: `${t.tilt}deg` }} aria-hidden="true">
+      {t.src
+        ? <video src={t.src} poster={t.poster} muted loop playsInline preload="none" tabIndex={-1} />
+        : <img src={t.poster} alt="" />}
+    </span>
   );
+}
+
+function Tokens({ list }: { list: Token[] }) {
+  return (
+    <>
+      {list.map((t, i) => (
+        <Fragment key={i}>
+          {/* El punto va pegado a la palabra anterior; lo demás lleva espacio delante */}
+          {/* "A" nunca se queda sola al final de una línea: va pegada a "product designer" */}
+          {i > 0 && t.text !== '.' && (list[i - 1].text === 'A' ? '\u00a0' : ' ')}
+          {/* La miniatura va pegada a su palabra: nunca se queda sola al principio de una línea */}
+          {t.thing
+            ? <span className="say__glue"><Word t={t} /> <ThingChip t={t.thing} /></span>
+            : <Word t={t} />}
+        </Fragment>
+      ))}
+    </>
+  );
+}
+
+export default function QuietHero() {
+  const track = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const root = track.current;
+    if (!root) return;
+    const mm = gsap.matchMedia();
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      const words = Array.from(root.querySelectorAll<HTMLElement>('.say__w'));
+      const things = Array.from(root.querySelectorAll<HTMLElement>('.say__thing'));
+      root.classList.add('is-live');
+      let last = -1;
+      const paint = (p: number) => {
+        // Las palabras se encienden entre el 0 % y el 85 % del recorrido; el resto es una pausa para leer
+        const n = Math.round(ALWAYS_ON + Math.min(1, p / 0.85) * (words.length - ALWAYS_ON));
+        if (n === last) return;
+        last = n;
+        words.forEach((w, i) => w.classList.toggle('is-on', i < n));
+        things.forEach((t) => {
+          const prev = t.previousElementSibling as HTMLElement | null;
+          const on = !!prev && prev.classList.contains('is-on');
+          t.classList.toggle('is-on', on);
+          const v = t.querySelector('video');
+          if (v) { if (on) { v.muted = true; v.play().catch(() => {}); } else v.pause(); }
+        });
+      };
+      paint(0);
+      const st = ScrollTrigger.create({
+        trigger: root, start: 'top top', end: 'bottom bottom',
+        onUpdate: (self) => paint(self.progress),
+      });
+      return () => {
+        st.kill();
+        root.classList.remove('is-live');
+        words.forEach((w) => w.classList.remove('is-on'));
+        things.forEach((t) => { t.classList.remove('is-on'); t.querySelector('video')?.pause(); });
+      };
+    });
+    return () => mm.revert();
+  }, []);
 
   return (
-    <section id="hero" className="hero-q" aria-labelledby="hero-title">
-      <div className="hero-q__inner">
-        <h1 id="hero-title" className="hero-q__title">
-          Hello! I’m {word('laura', '#about', 'Laura')}. A {word('designer', '#work', 'product designer')} who {word('engineers', '#craft', 'engineers')}.
-        </h1>
-        <p className="hero-q__lead">8+ years designing complex digital products across B2B SaaS, financial software and consumer technology.</p>
-        <p className="hero-q__links">
+    <section id="hero" ref={track} className="hero-say" aria-labelledby="hero-title">
+      <div className="hero-say__stage">
+        <div className="say">
+          <h1 id="hero-title" className="say__h1"><Tokens list={TITLE} /></h1>
+        </div>
+        <p className="hero-say__links">
           {/* Botón ghost del sistema (pill--line: solo el contorno prisma) */}
           <a href="#work" className="pill pill--line pill--lg">See the work<span className="pill__arrow pill__arrow--down" aria-hidden="true">↓</span></a>
           <a href={LINKS.cv} className="pill pill--line pill--lg">Download CV<span className="pill__arrow pill__arrow--out" aria-hidden="true">↗</span></a>
         </p>
-      </div>
-
-      <div ref={box} className={`hero-q__preview${active ? ' is-on' : ''}`} aria-hidden="true">
-        <div className="hero-q__frame">
-          {PREVIEWS.map((p) => p.src
-            ? <video key={p.id} ref={(el) => { vids.current[p.id] = el; }} className={p.id === active ? 'is-on' : ''}
-                src={p.src} poster={p.poster} muted loop playsInline preload="none" tabIndex={-1} />
-            : <img key={p.id} src={p.poster} alt="" className={p.id === active ? 'is-on' : ''} loading="lazy" />)}
-        </div>
       </div>
     </section>
   );

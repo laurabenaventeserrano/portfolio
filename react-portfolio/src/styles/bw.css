@@ -552,3 +552,51 @@ main.is-short ~ .dots, .is-short + .dots { display: none; }
 /* Hueco de un vídeo que falta (solo en local, npm run dev) */
 .craft__slot { display: flex; align-items: center; justify-content: center; padding: 16px; text-align: center; overflow-wrap: anywhere; border: 1px dashed var(--line-strong); border-radius: 2px; color: var(--muted); text-transform: none; letter-spacing: 0; }
 /* Etapas alternas: la pieza principal (2/3) se apoya a la derecha */
+
+/* ---------- Timelines (Figma Playground, 10 Dic 2026) ----------
+   Experience y About: sin líneas de prisma entre filas; un punto por hito y una línea vertical fina que los une. */
+.experience { gap: 48px; }
+.experience .job {
+  position: relative; background-image: none !important; padding-block: 0;
+  grid-template-columns: 160px 48px minmax(0, 1fr); gap: 0;
+}
+.experience .job__years { padding-top: 12px; color: var(--paper); }
+.experience .job__dot { position: relative; }
+.experience .job__dot::before {
+  content: ''; position: absolute; left: 0; top: 16px; width: 10px; height: 10px; border-radius: 50%; background: #f4f4f5;
+}
+.experience .job:not(:last-child)::after {
+  content: ''; position: absolute; left: 164.5px; top: 21px; bottom: -48px; width: 1px; background: rgba(244, 244, 245, 0.14);
+}
+.experience .job__body { display: flex; flex-direction: column; gap: 16px; max-width: 1040px; }
+.experience .job__head h3 { font-family: var(--serif); font-weight: 400; letter-spacing: -0.01em; }
+.experience .job__role { color: #f4f4f5; font-weight: 400; }
+.experience .job__body .body { color: #bdb9b3; }
+@media (max-width: 900px) {
+  .experience .job { grid-template-columns: 26px minmax(0, 1fr); row-gap: 6px; }
+  .experience .job__years { grid-column: 2; grid-row: 1; padding-top: 0; }
+  .experience .job__dot { grid-column: 1; grid-row: 1; }
+  .experience .job__dot::before { top: 4px; }
+  .experience .job__body { grid-column: 2; grid-row: 2; }
+  .experience .job:not(:last-child)::after { left: 4.5px; top: 9px; }
+}
+
+.about__rows { gap: 24px; }
+.about__rows > div {
+  position: relative; display: flex; flex-direction: column; gap: 8px;
+  padding: 0 0 0 32px; background-image: none !important;
+}
+.about__rows > div::before {
+  content: ''; position: absolute; left: 0; top: 3px; width: 8px; height: 8px; border-radius: 50%; background: var(--ink);
+}
+.about__rows > div:not(:last-child)::after {
+  content: ''; position: absolute; left: 3.5px; top: 7px; bottom: -24px; width: 1px; background: rgba(20, 20, 22, 0.16);
+}
+.about__rows dt { padding-top: 0; }
+.about__rows dd { font-weight: 400; }
+.facts .fact { background-image: none !important; padding-top: 0; }
+.facts .fact dd { font-weight: 400; font-size: 17px; letter-spacing: 0; }
+.section--accent .about .lead { color: var(--body); }
+
+/* Experiments: subtítulo en mono */
+.lab__head .lab__lead { font-family: var(--mono); }

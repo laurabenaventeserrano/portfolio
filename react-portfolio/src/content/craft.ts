@@ -177,6 +177,104 @@ export const CRAFT_PROJECTS: CraftProject[] = [
       { label: 'View live prototype', href: '', cursor: 'Open the product' },
     ],
   },
+  {
+    /*
+      Lucide Sync (Laura, 10 Dic 2026): el caso de estudio del 5 Dic (portfolio/design-system/caso-de-estudio.md en
+      ~/Documents/listening-room), traducido al inglés lo más fiel posible. PENDIENTE DE QUE LAURA APRUEBE TODOS LOS TEXTOS.
+      Las cifras son las reales del trabajo en Figma (28 Nov 2026).
+    */
+    slug: 'lucide-sync',
+    eyebrow: 'DESIGN ENGINEERING / 002',
+    title: 'Lucide Sync',
+    subtitle: 'Sorting out the foundations and building my own plugin.',
+    intro: 'How I turned a multi-brand system with messy variables into a coherent foundation, and built a Figma plugin so the icon library never falls out of sync again.',
+    workflow: 'Figma → Claude Code → Figma plugin',
+    // Sin tarjeta en Selected work: se abre desde la galería de Craft (Laura, 10 Dic 2026)
+    steps: [
+      {
+        num: '01', title: 'Starting point', tools: '2 brands · 4 modes · 215 variables',
+        description: 'The system serves two brands, Laura (my portfolio) and Maux, each with a light and a dark theme: four modes over one collection of semantic tokens. When I audited the files, the system worked, but it couldn’t be maintained.',
+        notes: [
+          'Names had no shared rule: bg next to background, l / m / s next to sm / md / lg, tracking next to letter-spacing, and states glued to the name (bg-hover).',
+          'Tokens had no category: bg/page or text/muted didn’t say they were colours. Some names were generated from values with junk decimals, like font/line-height/122-400002.',
+          'Code syntax was disconnected from the name: color/bg/page was exported as var(--paper), so design and code spoke different languages.',
+          'Too many colours: 46 primitives, of which Theme used only 24, and the two brands’ greys differed by 1–3 RGB units. There was red for errors but no green or orange for success and warning, and the documentation had fallen out of date.',
+        ],
+        media: [],
+      },
+      {
+        num: '02', title: 'A naming standard', tools: 'Figma Variables · Code syntax',
+        description: 'Before touching anything, I defined rules that would work for every variable.',
+        notes: [
+          'Category → property → variant → state, lowercase and kebab-case. Full words: background, foreground, letter-spacing, border-width. The state always goes last. One size scale: sm · md · lg · xl.',
+          'Primitives are named by value and semantics by role: spacing/16 and color/gray/500 versus color/text/muted and radius/md. The code syntax is the path: color/background/page → var(--color-background-page).',
+          'I renamed more than 180 variables across the two files of the system. Figma keeps the links when you rename, so no layer or component lost its token.',
+        ],
+        media: [],
+      },
+      {
+        num: '03', title: 'Fewer colours, better chosen', tools: 'Figma Variables · Modes',
+        description: 'With real usage data, simplifying was easy to justify. I went from 46 to 18 colours: I deleted the ones nothing used and merged gray and stone into one neutral scale shared by both brands.',
+        notes: [
+          'I added green (success) and orange (warning) with the same logic as red: step 600 for the light modes and 400 for the dark ones. The 600s meet AA contrast for text on white. Every semantic token now points to its new colour, without touching a single layer.',
+        ],
+        media: [
+          { src: '/craft/lucide-sync/01-palette.png', alt: 'Final palette: 10 neutrals and 4 accent hues.', ratio: '2080 / 1807', feature: true },
+          { src: '/craft/lucide-sync/02-text-tokens-4-modes.png', alt: 'Text tokens in the four modes, with the primitive each one points to.', ratio: '2080 / 1039', feature: true },
+        ],
+      },
+      {
+        num: '04', title: 'Documentation that doesn’t go stale', tools: 'Figma Variables · Text styles',
+        description: 'On the Color page, every swatch is linked to its variable and every column sets a mode, so the table shows the same token in Laura Light, Laura Dark, Maux Light and Maux Dark. If a value changes, the documentation updates itself.',
+        notes: [
+          '15 text styles are linked to variables: family, style, size, line-height and letter-spacing all come from Theme. The same style appears in Libertinus Serif (Laura) or Bricolage Grotesque (Maux) depending on the mode.',
+        ],
+        media: [
+          { src: '/craft/lucide-sync/03-type-laura-maux.png', alt: 'The same text style in the two brands.', ratio: '1940 / 1389', feature: true },
+        ],
+      },
+      {
+        num: '05', title: 'Icons: three sizes, three weights', tools: 'Lucide · Components · Variants',
+        description: 'The library starts from 40 Lucide icons. Each one is a component set icon/{name} with the property Size = 16 · 24 · 40. Because they all share that property, swapping one icon for another inside a component keeps the size.',
+        notes: [
+          'The stroke can’t scale in proportion. At 1.5 px on 24, it would be 1 px on 16 (too thin) and 2.5 px on 40 (too heavy). The rule is optical: 1.25 px at 16, 1.5 px at 24, 2 px at 40.',
+        ],
+        media: [
+          { src: '/craft/lucide-sync/04-icon-library.png', alt: 'The icon library in the three sizes.', ratio: '1924 / 648', feature: true },
+          { src: '/craft/lucide-sync/05-house-16-24-40.png', alt: 'house at 16, 24 and 40 px.', ratio: '776 / 416', size: 'half' },
+          { src: '/craft/lucide-sync/06-settings-16-24-40.png', alt: 'settings at 16, 24 and 40 px.', ratio: '776 / 416', size: 'half' },
+        ],
+      },
+      {
+        num: '06', title: 'The plugin: Lucide Sync', tools: 'Figma Plugin API · TypeScript · Claude Code + Figma MCP',
+        description: 'Keeping 120 variants in sync with Lucide by hand doesn’t scale. Every new icon or Lucide release meant repeating the same work, and that’s where inconsistencies creep in. So I built a plugin that does it for me.',
+        notes: [
+          'It reads the official library (lucide-static) at a pinned version, so the result is reproducible, and lets you search by name and by tag. It generates the three sizes applying the stroke rule.',
+          'It compensates for scaling. Lucide draws on a 24-unit grid, so for the stroke to measure X px at size S, the SVG stroke-width must be X × 24 / S. For example, 1.25 px at 16 → 1.875.',
+          'It updates without breaking anything: if the icon already exists, it replaces the drawing inside each variant but keeps the component, so instances stay linked. One button, “Use the icons on this page”, resyncs the whole library.',
+          'I developed it from Claude Code with the Figma MCP, as a generative plugin: TypeScript code and a panel built with Figma’s native controls. Before calling it done, I tested the logic against the real file and checked that the resulting stroke measured exactly 1.25, 1.5 and 2 px.',
+        ],
+        media: [
+          // Falta la captura del panel del plugin abierto en Figma: al dejarla en public/craft/lucide-sync/07-plugin-panel.png aparece sola.
+          { src: '/craft/lucide-sync/07-plugin-panel.png', alt: '', feature: true },
+        ],
+      },
+      {
+        num: '07', title: 'What I learned', tools: 'Naming · Data · Automation',
+        description: 'Naming is design. The structure of the names decides how the system is found and used, in Figma and in code.',
+        notes: [
+          'Simplifying needs data. Knowing that only 24 of 46 colours were in use turned a matter of taste into an easy decision.',
+          'Optical rules aren’t proportional. Stroke weight is the clearest example.',
+          'Automating protects consistency. The plugin doesn’t just save time: it makes the rule apply the same way every time.',
+        ],
+        media: [],
+      },
+    ],
+    links: [
+      // Carpeta del equipo de Figma (Laura, 10 Dic 2026): pide acceso para verla, a propósito. Sin el parámetro fuid (id de usuario).
+      { label: 'Explore in Figma', href: 'https://www.figma.com/files/team/1682688404745984137/folder/693116564' },
+    ],
+  },
 ];
 
 export const CRAFT: CraftItem[] = [
@@ -203,18 +301,17 @@ export const CRAFT: CraftItem[] = [
     alt: 'Screen recording of Blueprint Camera_001 scrolled from top to bottom: the sixteen parts of an isometric camera travel into place, then blueprint sheets explain how to take a picture, light, aperture, shutter and ISO.',
     size: 'full',
   },
+
+
   {
-    // Recorrido del prototipo de The Listening Room (28 Nov 2026), sustituye al timelapse de Figma
-    // (tocadiscos-timelapse.mp4/.jpg siguen en public/craft/). `alt` es texto nuevo, pendiente de Laura.
-    id: 'tocadiscos',
-    title: 'The Listening Room',
-    // El prototipo compilado vive en lab/listening-room/ (build de ~/Documents/listening-room con --base=/lab/listening-room/).
-    href: 'https://laurabenavente.com/lab/listening-room/',
-    cursor: 'Play a song',
-    video: '/craft/tocadiscos-prototype.mp4',
-    image: '/craft/tocadiscos-prototype.jpg',
-    ratio: '16 / 10',
-    alt: 'Screen recording of The Listening Room prototype: the cursor browses eight record sleeves, drags The Velvet Underground & Nico onto a drawn turntable, the tonearm lowers and the record plays, then Daydream Nation replaces it, is paused, resumed and stopped.',
+    // Design System Laura / Maux (Laura, 10 Dic 2026): la página Color de Figma como miniatura; abre la carpeta de Figma
+    // (pide acceso, a propósito). `alt` es texto nuevo, pendiente de Laura.
+    id: 'design-system',
+    title: 'Design System Laura / Maux',
+    href: 'https://www.figma.com/files/team/1682688404745984137/folder/693116564',
+    cursor: 'Open Design System in Figma',
+    image: '/craft/lucide-sync/00-color-thumb.png',
+    alt: 'The Color page of the design system in Figma: the palette of 18 colours, starting with the grey scale and lilac.',
     size: 'full',
   },
 ];

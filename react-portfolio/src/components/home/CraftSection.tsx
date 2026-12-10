@@ -105,11 +105,11 @@ export default function CraftSection() {
   if (!CRAFT.length) return null;
 
   return (
-    <section id="craft" className="section" aria-labelledby="craft-title">
+    <section id="craft" className="section section--accent" aria-labelledby="craft-title">
       <div className="container stack gap-48">
         <div className="sec-head">
           <div className="sec-head__main">
-            <h2 id="craft-title" className="h-xl">Craft</h2>
+            <h2 id="craft-title" className="h-xl">Craft and Design System</h2>
           </div>
         </div>
 
