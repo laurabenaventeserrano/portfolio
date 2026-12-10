@@ -8,6 +8,7 @@
 */
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
+import { execFileSync } from 'node:child_process';
 
 const seo = JSON.parse(readFileSync('src/content/seo.json', 'utf8'));
 const home = readFileSync('dist/index.html', 'utf8');
@@ -58,6 +59,15 @@ for (const [path, page] of Object.entries(seo.pages)) {
   writeFileSync('dist/404.html', html);
 }
 
-const urls = Object.keys(seo.pages).map((p) => `  <url><loc>${seo.site}${p}</loc></url>`).join('\n');
+// <lastmod>: el último commit que tocó los archivos de los que sale la página (`src` en seo.json)
+const lastmod = (files = []) => {
+  try {
+    return execFileSync('git', ['log', '-1', '--format=%cs', '--', ...files], { encoding: 'utf8' }).trim();
+  } catch { return ''; }
+};
+const urls = Object.entries(seo.pages).map(([p, page]) => {
+  const d = lastmod(page.src);
+  return `  <url><loc>${seo.site}${p}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}</url>`;
+}).join('\n');
 writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
-console.log(`seo-pages: ${Object.keys(seo.pages).length - 1} casos, 404.html y sitemap.xml`);
+console.log(`seo-pages: ${Object.keys(seo.pages).length - 1} páginas, 404.html y sitemap.xml`);

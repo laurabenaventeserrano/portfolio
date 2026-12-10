@@ -3,7 +3,8 @@ import { useParams } from 'react-router-dom';
 import files from 'virtual:public-media';
 import { CaseSection } from '../components/ui';
 import { Thumb, Viewer, type CraftPiece } from '../components/home/CraftSection';
-import { CRAFT_PROJECTS, type CraftMedia, type CraftStep } from '../content/craft';
+import { CRAFT_PROJECTS, craftPath, type CraftMedia, type CraftStep } from '../content/craft';
+import seo from '../content/seo.json';
 import { useTitle } from '../lib/hooks';
 import NotFound from './NotFound';
 
@@ -54,7 +55,8 @@ const piece = (m: CraftMedia, step: CraftStep): CraftPiece => ({
 
 function Project({ slug }: { slug: string }) {
   const project = CRAFT_PROJECTS.find((p) => p.slug === slug)!;
-  useTitle(project.title);
+  // El mismo título que el HTML estático (src/content/seo.json), si la página está allí
+  useTitle((seo.pages as Record<string, { title: string }>)[craftPath(slug)]?.title ?? project.title);
   const [failed, setFailed] = useState<Set<string>>(new Set());
   const [open, setOpen] = useState<number | null>(null);
   const triggers = useRef<Map<string, HTMLButtonElement | null>>(new Map());

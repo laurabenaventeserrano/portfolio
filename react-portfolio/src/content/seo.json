@@ -1,32 +1,70 @@
 {
-  "_comment": "Título, descripción y URL canónica de cada página. Lo usan la app (useSeo) y el build (scripts/seo-pages.mjs), para que el HTML estático y la página ya pintada digan lo mismo. Solo hechos que ya están en la web.",
+  "_comment": "Título, descripción y URL canónica de cada página. Lo usan la app (useSeo) y el build (scripts/seo-pages.mjs), para que el HTML estático y la página ya pintada digan lo mismo. Solo hechos que ya están en la web. Cada página puede llevar `src`: los archivos de los que sale su contenido, para el <lastmod> del sitemap.",
   "site": "https://laurabenavente.com",
   "image": "https://laurabenavente.com/images/og-laura-benavente.png",
   "imageAlt": "Laura Benavente. Senior Product Designer · AI · Design Engineering.",
   "pages": {
     "/": {
       "title": "Laura Benavente | Senior Product Designer · AI · Design Engineering",
-      "description": "Laura Benavente, Senior Product Designer. 8+ years designing complex digital products across B2B SaaS, financial software and consumer technology, with AI and design engineering."
+      "description": "Laura Benavente, Senior Product Designer. 8+ years designing complex digital products across B2B SaaS, financial software and consumer technology, with AI and design engineering.",
+      "src": [
+        "src/pages/Home.tsx",
+        "src/components/home",
+        "src/content/site.ts",
+        "src/content/craft.ts",
+        "src/content/engineering.ts"
+      ]
     },
     "/work/cch-ifirm-cloud-migration": {
       "title": "CCH iFirm Cloud Migration | Laura Benavente, Senior Product Designer",
-      "description": "Case study by Laura Benavente, Senior Product Designer at Wolters Kluwer: designing continuity across a fragmented SaaS ecosystem."
+      "description": "Case study by Laura Benavente, Senior Product Designer at Wolters Kluwer: designing continuity across a fragmented SaaS ecosystem.",
+      "src": [
+        "src/pages/Case1.tsx"
+      ]
     },
     "/work/ai-customer-communications": {
       "title": "AI-Powered Customer Communications | Laura Benavente, Senior Product Designer",
-      "description": "Case study by Laura Benavente, Senior Product Designer at Wolters Kluwer / CCH iFirm: turning an AI opportunity into a product decision and a shippable MVP."
+      "description": "Case study by Laura Benavente, Senior Product Designer at Wolters Kluwer / CCH iFirm: turning an AI opportunity into a product decision and a shippable MVP.",
+      "src": [
+        "src/pages/Case2.tsx"
+      ]
     },
     "/work/ai-client-data-migration": {
       "title": "AI-Powered Client Data Migration | Laura Benavente, Senior Product Designer",
-      "description": "Case study by Laura Benavente for Adsolut Accounting: an AI powered flow to migrate client data from competitor software."
+      "description": "Case study by Laura Benavente for Adsolut Accounting: an AI powered flow to migrate client data from competitor software.",
+      "src": [
+        "src/pages/Case3.tsx"
+      ]
     },
     "/work/ifirm-ai-contextual-assistant": {
       "title": "AI Contextual Assistant for CCH iFirm | Laura Benavente, Senior Product Designer",
-      "description": "Concept by Laura Benavente, Senior Product Designer at Wolters Kluwer: an AI-powered contextual sidebar for CCH iFirm, from preserving context to understanding context."
+      "description": "Concept by Laura Benavente, Senior Product Designer at Wolters Kluwer: an AI-powered contextual sidebar for CCH iFirm, from preserving context to understanding context.",
+      "src": [
+        "src/pages/Case4.tsx"
+      ]
     },
     "/work/telefonica-multi-device": {
       "title": "Multi-device Product Design for Telefónica | Laura Benavente, Senior Product Designer",
-      "description": "Case study by Laura Benavente, Product Designer at frog for Telefónica: three products and three interaction models across web, mobile and television."
+      "description": "Case study by Laura Benavente, Product Designer at frog for Telefónica: three products and three interaction models across web, mobile and television.",
+      "src": [
+        "src/pages/Case5.tsx"
+      ]
+    },
+    "/craft/ai-document-review": {
+      "title": "AI Document Review | Laura Benavente, Senior Product Designer",
+      "description": "Design engineering by Laura Benavente: an AI document review interface, from a Claude Code prototype in React to polished UI and design tokens in Figma, and back to code.",
+      "src": [
+        "src/content/craft.ts",
+        "src/pages/CraftProject.tsx"
+      ]
+    },
+    "/craft/lucide-sync": {
+      "title": "Lucide Sync | Laura Benavente, Senior Product Designer",
+      "description": "Design engineering by Laura Benavente: sorting out the foundations of a design system and building Lucide Sync, a Figma plugin that generates Lucide icons at 16, 24 and 40 px with the right stroke.",
+      "src": [
+        "src/content/craft.ts",
+        "src/pages/CraftProject.tsx"
+      ]
     }
   }
 }

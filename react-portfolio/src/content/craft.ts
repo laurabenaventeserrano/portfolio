@@ -219,8 +219,8 @@ export const CRAFT_PROJECTS: CraftProject[] = [
           'I added green (success) and orange (warning) with the same logic as red: step 600 for the light modes and 400 for the dark ones. The 600s meet AA contrast for text on white. Every semantic token now points to its new colour, without touching a single layer.',
         ],
         media: [
-          { src: '/craft/lucide-sync/01-palette.png', alt: 'Final palette: 10 neutrals and 4 accent hues.', ratio: '2080 / 1807', feature: true },
-          { src: '/craft/lucide-sync/02-text-tokens-4-modes.png', alt: 'Text tokens in the four modes, with the primitive each one points to.', ratio: '2080 / 1039', feature: true },
+          { src: '/images/lucide-sync/01-palette.png', alt: 'Final palette: 10 neutrals and 4 accent hues.', ratio: '2080 / 1807', feature: true },
+          { src: '/images/lucide-sync/02-text-tokens-4-modes.png', alt: 'Text tokens in the four modes, with the primitive each one points to.', ratio: '2080 / 1039', feature: true },
         ],
       },
       {
@@ -230,7 +230,7 @@ export const CRAFT_PROJECTS: CraftProject[] = [
           '15 text styles are linked to variables: family, style, size, line-height and letter-spacing all come from Theme. The same style appears in Libertinus Serif (Laura) or Bricolage Grotesque (Maux) depending on the mode.',
         ],
         media: [
-          { src: '/craft/lucide-sync/03-type-laura-maux.png', alt: 'The same text style in the two brands.', ratio: '1940 / 1389', feature: true },
+          { src: '/images/lucide-sync/03-type-laura-maux.png', alt: 'The same text style in the two brands.', ratio: '1940 / 1389', feature: true },
         ],
       },
       {
@@ -240,9 +240,9 @@ export const CRAFT_PROJECTS: CraftProject[] = [
           'The stroke can’t scale in proportion. At 1.5 px on 24, it would be 1 px on 16 (too thin) and 2.5 px on 40 (too heavy). The rule is optical: 1.25 px at 16, 1.5 px at 24, 2 px at 40.',
         ],
         media: [
-          { src: '/craft/lucide-sync/04-icon-library.png', alt: 'The icon library in the three sizes.', ratio: '1924 / 648', feature: true },
-          { src: '/craft/lucide-sync/05-house-16-24-40.png', alt: 'house at 16, 24 and 40 px.', ratio: '776 / 416', size: 'half' },
-          { src: '/craft/lucide-sync/06-settings-16-24-40.png', alt: 'settings at 16, 24 and 40 px.', ratio: '776 / 416', size: 'half' },
+          { src: '/images/lucide-sync/04-icon-library.png', alt: 'The icon library in the three sizes.', ratio: '1924 / 648', feature: true },
+          { src: '/images/lucide-sync/05-house-16-24-40.png', alt: 'house at 16, 24 and 40 px.', ratio: '776 / 416', size: 'half' },
+          { src: '/images/lucide-sync/06-settings-16-24-40.png', alt: 'settings at 16, 24 and 40 px.', ratio: '776 / 416', size: 'half' },
         ],
       },
       {
@@ -255,8 +255,8 @@ export const CRAFT_PROJECTS: CraftProject[] = [
           'I developed it from Claude Code with the Figma MCP, as a generative plugin: TypeScript code and a panel built with Figma’s native controls. Before calling it done, I tested the logic against the real file and checked that the resulting stroke measured exactly 1.25, 1.5 and 2 px.',
         ],
         media: [
-          // Falta la captura del panel del plugin abierto en Figma: al dejarla en public/craft/lucide-sync/07-plugin-panel.png aparece sola.
-          { src: '/craft/lucide-sync/07-plugin-panel.png', alt: '', feature: true },
+          // Falta la captura del panel del plugin abierto en Figma: al dejarla en public/images/lucide-sync/07-plugin-panel.png aparece sola.
+          { src: '/images/lucide-sync/07-plugin-panel.png', alt: '', feature: true },
         ],
       },
       {
@@ -311,7 +311,7 @@ export const CRAFT: CraftItem[] = [
     title: 'Design System Laura / Maux',
     href: 'https://www.figma.com/files/team/1682688404745984137/folder/693116564',
     cursor: 'Open Design System in Figma',
-    image: '/craft/lucide-sync/00-color-thumb.png',
+    image: '/images/lucide-sync/00-color-thumb.png',
     alt: 'The Color page of the design system in Figma: the palette of 18 colours, starting with the grey scale and lilac.',
     size: 'full',
   },
