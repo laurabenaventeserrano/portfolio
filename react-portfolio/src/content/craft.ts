@@ -273,6 +273,7 @@ export const CRAFT_PROJECTS: CraftProject[] = [
     links: [
       // Carpeta del equipo de Figma (Laura, 10 Dic 2026): pide acceso para verla, a propósito. Sin el parámetro fuid (id de usuario).
       { label: 'Explore in Figma', href: 'https://www.figma.com/files/team/1682688404745984137/folder/693116564' },
+      { label: 'View the code on GitHub', href: 'https://github.com/laurabenaventeserrano/lucide-sync' },
     ],
   },
 ];
