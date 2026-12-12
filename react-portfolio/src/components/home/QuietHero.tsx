@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useRef } from 'react';
+import { Fragment, useEffect, useRef, type PointerEvent as ReactPointerEvent } from 'react';
 import { LINKS } from '../../content/site';
 import { gsap, ScrollTrigger } from '../../motion/gsap';
 import '../../styles/quiet-hero.css';
@@ -36,12 +36,51 @@ function Word({ t }: { t: Token }) {
   return t.href ? <a href={t.href} className="say__w say__link">{t.text}</a> : <span className="say__w">{t.text}</span>;
 }
 
+/* EASTER EGG (Laura, 12 Dic 2026): las miniaturas se cogen con el ratón o el dedo y se quedan donde se sueltan,
+   siempre dentro de la pantalla del hero, con 16 px de margen. Al pasar por encima, la mano abierta; mientras se arrastra,
+   el cursor pasa a la mano que agarra. Al cargar la página vuelven a su sitio.
+   Se mueven con la propiedad CSS `translate` (no con GSAP, que mezcla en su transform el `scale` de la miniatura). */
+const EDGE = 16;
+function grab(e: ReactPointerEvent<HTMLSpanElement>) {
+  if (e.button !== 0) return;
+  const el = e.currentTarget;
+  const stage = el.closest('.hero-say__stage');
+  if (!stage) return;
+  e.preventDefault();
+  el.setPointerCapture(e.pointerId);
+  const x0 = Number(el.dataset.x ?? 0), y0 = Number(el.dataset.y ?? 0);
+  const dx = e.clientX - x0, dy = e.clientY - y0;
+  el.classList.add('is-held');
+  document.documentElement.classList.add('is-grabbing');
+  const place = (x: number, y: number) => { el.style.translate = `${x}px ${y}px`; el.dataset.x = String(x); el.dataset.y = String(y); };
+  const move = (ev: PointerEvent) => {
+    let x = ev.clientX - dx, y = ev.clientY - dy;
+    place(x, y);
+    // Se mide después de mover y se devuelve dentro de la pantalla del hero
+    const r = el.getBoundingClientRect(), s = stage.getBoundingClientRect();
+    x += Math.max(0, s.left + EDGE - r.left) - Math.max(0, r.right - (s.right - EDGE));
+    y += Math.max(0, s.top + EDGE - r.top) - Math.max(0, r.bottom - (s.bottom - EDGE));
+    place(x, y);
+  };
+  const drop = () => {
+    el.classList.remove('is-held');
+    document.documentElement.classList.remove('is-grabbing');
+    el.removeEventListener('pointermove', move);
+    el.removeEventListener('pointerup', drop);
+    el.removeEventListener('pointercancel', drop);
+  };
+  el.addEventListener('pointermove', move);
+  el.addEventListener('pointerup', drop);
+  el.addEventListener('pointercancel', drop);
+}
+
 function ThingChip({ t, before }: { t: Thing; before?: boolean }) {
   return (
-    <span className="say__thing" data-thing={t.id} data-side={before ? 'before' : undefined} style={{ ['--tilt' as string]: `${t.tilt}deg` }} aria-hidden="true">
+    <span className="say__thing" data-thing={t.id} data-side={before ? 'before' : undefined}
+      style={{ ['--tilt' as string]: `${t.tilt}deg` }} aria-hidden="true" onPointerDown={grab}>
       {t.src
         ? <video src={t.src} poster={t.poster} muted loop playsInline preload="none" tabIndex={-1} />
-        : <img src={t.poster} alt="" />}
+        : <img src={t.poster} alt="" draggable={false} />}
     </span>
   );
 }

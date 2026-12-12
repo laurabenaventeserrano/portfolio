@@ -65,3 +65,19 @@
   .say { line-height: 1.14; font-size: min(40px, 9.2vw); }
 }
 @media (prefers-reduced-motion: reduce) { .say__w, .say__link, .say__thing { transition: none; } }
+
+/* Easter egg: las miniaturas se pueden arrastrar y soltar (QuietHero.tsx, grab). Sin etiqueta: la única pista es la mano al pasar por encima.
+   Al cogerlas se levantan un poco y se ven en color. */
+.say__thing { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-user-drag: none; }
+.say__thing img, .say__thing video { pointer-events: none; }
+.hero-say .say__thing.is-held,
+.hero-say.is-live .say__thing.is-held {
+  z-index: 5; opacity: 1; filter: none; scale: 1.12;
+  box-shadow: 0 0.35em 0.8em -0.15em rgba(0, 0, 0, 0.32), 0 0 0 1px rgba(17, 17, 17, 0.06);
+}
+/* Al pasar por encima: la mano abierta (grab). Mientras se arrastra: la mano que agarra (grabbing).
+   En los dos casos se oculta el cursor propio del sitio para que no haya dos cursores. */
+html .say__thing, html .say__thing * { cursor: grab !important; }
+html.is-grabbing, html.is-grabbing * { cursor: grabbing !important; }
+html:has(.say__thing:hover) :is(.lb-rest, .lb-cursor, .cursor-label),
+html.is-grabbing :is(.lb-rest, .lb-cursor, .cursor-label) { visibility: hidden; }
