@@ -8,10 +8,11 @@
 
 /* Sin JS o con "reducir movimiento": un bloque normal, todo en tinta */
 .hero-say { position: relative; }
+/* El párrafo, centrado en la pantalla; los botones, pegados al borde inferior (Laura, 12 Dic 2026) */
 .hero-say__stage {
   min-height: min(calc(100svh - var(--header-h)), 900px);
-  display: grid; place-content: center; justify-items: center; gap: clamp(28px, 4vh, 48px);
-  padding: clamp(48px, 8vh, 96px) 16px;
+  display: grid; grid-template-rows: minmax(0, 1fr) auto; align-items: center; justify-items: center; gap: clamp(28px, 4vh, 48px);
+  padding: clamp(48px, 8vh, 96px) 16px max(clamp(20px, 4vh, 40px), env(safe-area-inset-bottom));
   box-sizing: border-box;
 }
 /* Con movimiento: la sección es una pista alta y el párrafo se queda fijo mientras se recorre */
@@ -60,6 +61,7 @@
 
 @media (max-width: 700px) {
   .hero-say.is-live { height: 150svh; }
-  .say { line-height: 1.14; }
+  /* El tamaño sigue al ancho: la línea más larga ("A [miniatura] product designer") deja siempre 20 px de margen a cada lado */
+  .say { line-height: 1.14; font-size: min(40px, 9.2vw); }
 }
 @media (prefers-reduced-motion: reduce) { .say__w, .say__link, .say__thing { transition: none; } }

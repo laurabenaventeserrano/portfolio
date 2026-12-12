@@ -13,7 +13,8 @@ import '../../styles/quiet-hero.css';
 */
 
 type Thing = { id: string; poster: string; src?: string; tilt: number };
-type Token = { text: string; href?: string; thing?: Thing };
+// before: la miniatura va delante de la palabra (no detrás), para que no queden las tres alineadas a la derecha
+type Token = { text: string; href?: string; thing?: Thing; before?: boolean };
 
 const THINGS: Record<string, Thing> = {
   laura: { id: 'laura', poster: '/images/laurabenavente.jpeg', tilt: -7 },
@@ -24,7 +25,7 @@ const THINGS: Record<string, Thing> = {
 // H1: cada token es una palabra (o un enlace) que se enciende de una vez
 const TITLE: Token[] = [
   { text: 'Hello!' }, { text: 'I’m' }, { text: 'Laura', href: '#about' }, { text: '.', thing: THINGS.laura },
-  { text: 'A' }, { text: 'product designer', href: '#work', thing: THINGS.designer },
+  { text: 'A' }, { text: 'product designer', href: '#work', thing: THINGS.designer, before: true },
   { text: 'who' }, { text: 'engineers', href: '#craft' }, { text: '.', thing: THINGS.engineers },
 ];
 
@@ -35,9 +36,9 @@ function Word({ t }: { t: Token }) {
   return t.href ? <a href={t.href} className="say__w say__link">{t.text}</a> : <span className="say__w">{t.text}</span>;
 }
 
-function ThingChip({ t }: { t: Thing }) {
+function ThingChip({ t, before }: { t: Thing; before?: boolean }) {
   return (
-    <span className="say__thing" data-thing={t.id} style={{ ['--tilt' as string]: `${t.tilt}deg` }} aria-hidden="true">
+    <span className="say__thing" data-thing={t.id} data-side={before ? 'before' : undefined} style={{ ['--tilt' as string]: `${t.tilt}deg` }} aria-hidden="true">
       {t.src
         ? <video src={t.src} poster={t.poster} muted loop playsInline preload="none" tabIndex={-1} />
         : <img src={t.poster} alt="" />}
@@ -55,7 +56,9 @@ function Tokens({ list }: { list: Token[] }) {
           {i > 0 && t.text !== '.' && (list[i - 1].text === 'A' ? '\u00a0' : ' ')}
           {/* La miniatura va pegada a su palabra: nunca se queda sola al principio de una línea */}
           {t.thing
-            ? <span className="say__glue"><Word t={t} /> <ThingChip t={t.thing} /></span>
+            ? <span className="say__glue">{t.before
+                ? <><ThingChip t={t.thing} before /> <Word t={t} /></>
+                : <><Word t={t} /> <ThingChip t={t.thing} /></>}</span>
             : <Word t={t} />}
         </Fragment>
       ))}
@@ -82,8 +85,9 @@ export default function QuietHero() {
         last = n;
         words.forEach((w, i) => w.classList.toggle('is-on', i < n));
         things.forEach((t) => {
-          const prev = t.previousElementSibling as HTMLElement | null;
-          const on = !!prev && prev.classList.contains('is-on');
+          // La miniatura se enciende con su palabra: la de delante, o la de detrás si va antes
+          const word = (t.dataset.side === 'before' ? t.nextElementSibling : t.previousElementSibling) as HTMLElement | null;
+          const on = !!word && word.classList.contains('is-on');
           t.classList.toggle('is-on', on);
           const v = t.querySelector('video');
           if (v) { if (on) { v.muted = true; v.play().catch(() => {}); } else v.pause(); }
