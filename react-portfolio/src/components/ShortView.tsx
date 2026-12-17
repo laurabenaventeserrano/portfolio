@@ -14,7 +14,7 @@ export default function ShortView() {
         <div className="short__intro">
           <p className="kicker">Senior Product Designer · Design engineer · B2B SaaS · AI</p>
           <h1 className="short__title">Hello! I’m Laura.<br />A product designer who engineers.</h1>
-          <p className="short__lead">8+ years designing complex digital products across B2B SaaS, financial software and consumer technology.</p>
+          <p className="short__lead">7+ years designing complex digital products across B2B SaaS, financial software and consumer technology.</p>
           <div className="short__actions">
             <a href={LINKS.email} className="pill pill--dark">Contact me →</a>
             <a href={LINKS.cv} className="pill pill--line">Download CV ↗</a>

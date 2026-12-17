@@ -16,7 +16,7 @@ export default function Case5() {
         title="Multi-device Product Design for Telefónica"
         hook="Three products. Three interaction models."
         company="frog / Telefónica"
-        role="Product Designer"
+        role="Interaction Designer · Senior Interaction Designer"
         status="Shipped"
         tags={['Multi-device', 'Interaction', 'Mobile', 'TV', 'Voice']}
       />

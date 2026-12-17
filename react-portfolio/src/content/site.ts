@@ -49,7 +49,8 @@ export const EXPERIENCE = [
     tags: ['B2B SaaS', 'Tax & accounting', 'Cloud', 'AI', 'Design systems', 'Complex workflows'],
   },
   {
-    company: 'frog / Telefónica', role: 'Product Designer', years: '2019–2021',
+    // Cargos según LinkedIn (Laura, 17 Dic 2026)
+    company: 'frog / Telefónica', role: 'Interaction Designer · Senior Interaction Designer', years: '2019–2021',
     text: 'Designed multi-device experiences across mobile, TV and voice, including tools used by partners to build and manage interactive Living Apps.',
     tags: ['Mobile', 'Web', 'TV', 'Voice', 'Multi-device', 'Product design'],
   },
@@ -127,11 +128,12 @@ export const WORK: {
 ];
 
 export const FACTS: [string, string][] = [
-  ['Experience', '8+ years'],
+  // Datos según LinkedIn, la fuente de verdad (Laura, 17 Dic 2026)
+  ['Experience', '7+ years'],
   ['Degree', 'Digital Design'],
   ['Bootcamp', 'UX / UI Design'],
-  ['Master’s', 'Front-End Development'],
-  ['Languages', 'Spanish and English'],
+  ['Master’s', 'Graphic and Web Design'],
+  ['Languages', 'Spanish, English and Dutch'],
 ];
 
 export const ABOUT_ROWS: [string, string][] = [

@@ -6,7 +6,7 @@
   "pages": {
     "/": {
       "title": "Laura Benavente | Senior Product Designer · AI · Design Engineering",
-      "description": "Laura Benavente, Senior Product Designer. 8+ years designing complex digital products across B2B SaaS, financial software and consumer technology, with AI and design engineering.",
+      "description": "Laura Benavente, Senior Product Designer. 7+ years designing complex digital products across B2B SaaS, financial software and consumer technology, with AI and design engineering.",
       "src": [
         "src/pages/Home.tsx",
         "src/components/home",
@@ -45,7 +45,7 @@
     },
     "/work/telefonica-multi-device": {
       "title": "Multi-device Product Design for Telefónica | Laura Benavente, Senior Product Designer",
-      "description": "Case study by Laura Benavente, Product Designer at frog for Telefónica: three products and three interaction models across web, mobile and television.",
+      "description": "Case study by Laura Benavente, Interaction Designer at frog for Telefónica: three products and three interaction models across web, mobile and television.",
       "src": [
         "src/pages/Case5.tsx"
       ]
