@@ -86,7 +86,7 @@ export default function LabSection() {
                     </dl>
                   )}
                 </div>
-                {p.href && <a href={p.href} className="pass__link sr-only">{p.cta}</a>}
+                {p.href && <a href={p.href} className="pass__link sr-only" tabIndex={copy ? -1 : undefined}>{p.cta}</a>}
                 {p.play && !copy && <button type="button" className="sr-only" onClick={() => setPlaying(true)}>{p.cta}</button>}
               </article>
             );

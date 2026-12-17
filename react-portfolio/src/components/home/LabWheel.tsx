@@ -162,9 +162,10 @@ export default function LabWheel({ count, children, label }: {
           const fade = Math.max(0, Math.min(1, (2.9 - far) / 0.6)) * (1 - 0.22 * Math.min(2.5, far));
           const copy = j >= count;
           return (
-            // Las originales siempre se leen y se alcanzan con Tab (al recibir el foco, la ruleta la trae delante);
-            // solo las copias quedan fuera
-            <div key={j} className="lab-wheel__card" aria-hidden={copy || undefined} inert={copy || undefined}
+            // Las originales siempre se leen y se alcanzan con Tab (al recibir el foco, la ruleta la trae delante).
+            // Las copias quedan fuera de lectores de pantalla y de Tab, pero SÍ se pueden clicar: al girar, una copia
+            // llega delante y es idéntica (antes eran inert y el clic no hacía nada; Laura, 17 Dic 2026)
+            <div key={j} className="lab-wheel__card" aria-hidden={copy || undefined}
               onFocus={copy ? undefined : () => { if (Math.abs(rel) > 0.01) settle(posRef.current + rel, 500); }}
               style={{
                 width: size.w,
