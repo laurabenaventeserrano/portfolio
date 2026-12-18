@@ -3,11 +3,8 @@
    Va después de bw.css y usa sus tokens (--prism, --prism-sm, --lb-*).
    · La firma de sección: etiqueta mono, línea de prisma de 1px, dato mono.
    · Libertinus para pensar (titulares, numerales, citas), Roboto para explicar, Mono para etiquetar.
-   · El acento (#C22A50 sobre papel, #F2607F sobre negro) solo marca dónde se rompe la experiencia:
-     como mucho dos veces por caso.
+   · Sin acento de color: el rosa ya no es parte de la identidad (Laura, 17 Dic 2026).
    ========================================================= */
-
-:root { --lb-accent: #F2607F; --lb-accent-deep: #C22A50; }
 
 /* ---------- La firma: etiqueta — prisma — dato ---------- */
 .sig {
@@ -97,7 +94,7 @@
 .models__step span, .models__risk span { display: block; margin-bottom: 6px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--lb-cream-meta); }
 .models__step { font-size: 16px; color: var(--lb-cream-body); }
 .models__risk { font-size: 16px; color: var(--lb-cream-ink); }
-.models__risk span { color: var(--lb-accent-deep); }      /* el acento: donde se rompe */
+.models__risk span { color: var(--lb-cream-ink); }        /* donde se rompe: en tinta, sin acento */
 @media (max-width: 900px) {
   .models { grid-template-columns: 1fr 1fr; }
   .models__row { grid-column: 1 / -1; padding-top: 28px; }

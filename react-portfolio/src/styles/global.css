@@ -1,6 +1,6 @@
 /* =========================================================
    Laura Benavente · Portfolio
-   Sistema visual: blanco y negro con acento lila.
+   Sistema visual: blanco y negro; el prisma solo como línea fina.
    Referencia de layout y storytelling: cloudstudio.es
    ========================================================= */
 
@@ -9,7 +9,7 @@
   --paper: #ffffff;
   --soft: #f4f4f2;
   --soft-2: #eaeae6;
-  --accent: #E7BFFF;
+  --accent: #F4F4F5;      /* relleno de hover, gris neutro: sin lila */
 
   --muted: #5c5b57;       /* texto secundario sobre claro, 6,9:1 */
   --body: #3e3d3a;        /* cuerpo largo sobre claro */
@@ -71,7 +71,7 @@ button { font: inherit; color: inherit; }
 .section { position: relative; padding-block: var(--sec-y); }
 .section--soft { background: var(--soft); }
 .section--dark, .is-dark { background: var(--ink); color: var(--paper); }
-/* Tono lila: #3E3D3A para el texto secundario, #5C5B57 no llega a AA sobre #E7BFFF */
+/* Fondo de acento (gris neutro): texto secundario en #3E3D3A */
 .section--accent { background: var(--accent); color: var(--ink); }
 .section--accent .kicker--muted, .section--accent .muted, .section--accent .lead,
 .section--accent .fact dt, .section--accent .indicator__n { color: #3e3d3a; }

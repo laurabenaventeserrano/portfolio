@@ -9,7 +9,7 @@
 */
 
 export const FAV_INK = '#0e0e0c';
-export const FAV_LILAC = '#e7bfff';
+export const FAV_BG = '#f4f4f5'; // gris neutro: sin lila
 
 /** Recorte del póster que ocupa la cabeza, en proporciones del ancho y alto de la imagen. */
 export const FACE_CROP = { x0: 0.14, x1: 0.86, y0: 0, y1: 0.72 };
@@ -60,7 +60,7 @@ export function buildFaceMap(data: Uint8ClampedArray, s: number): FaceMap {
 /** Dibuja el icono. `burst` de 0 a 1: cuánto se dispersan los puntos (0 = recompuesto). */
 export function drawFaceIcon(x: CanvasRenderingContext2D, s: number, map: FaceMap, burst = 0) {
   x.clearRect(0, 0, s, s);
-  x.fillStyle = FAV_LILAC;
+  x.fillStyle = FAV_BG;
   x.beginPath(); x.roundRect(0, 0, s, s, s * 0.22); x.fill();
   x.fillStyle = FAV_INK;
   map.cells.forEach(({ i, j, r }) => {
