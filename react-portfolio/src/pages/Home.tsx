@@ -93,9 +93,9 @@ export default function Home() {
             <p className="mono-s muted">Wolters Kluwer · Adsolut · frog / Telefónica</p>
           </div>
 
-          <div className="tiles">
+          <div className="tiles tiles--weighted">
             {work.map((w) => (
-              <Link key={w.to} to={w.to} className="tile" data-cursor={w.cursor ?? 'Explore'}>
+              <Link key={w.to} to={w.to} className={`tile tile--${w.size ?? 'small'}`} data-cursor={w.cursor ?? 'Explore'}>
                 <div className="tile__media">
                   {w.video && !noVideo.has(w.to)
                     ? <Video src={w.video} poster={w.img} label={w.alt} onError={() => setNoVideo((f) => new Set(f).add(w.to))} />

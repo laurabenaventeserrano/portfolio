@@ -219,3 +219,24 @@
 .tiles .tile__text { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; max-width: 48ch; }
 .tiles .tile__text p { line-height: 1.5; }
 .tiles .tile__tags { margin-top: auto; padding-top: 28px; }
+
+/* ---------- Selected work: rejilla por peso (17 Dic 2026) ----------
+   El caso más visto ocupa toda la fila; luego 7 + 5 columnas; los menos vistos, tres por fila.
+   Solo cambia el tamaño: la tarjeta, su orden y sus textos son los mismos. */
+.tiles--weighted { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px; }
+.tiles--weighted > .tile, .tiles--weighted > .tile:last-child:nth-child(odd) { grid-column: span 4; display: flex; }
+.tiles--weighted > .tile--large { grid-column: span 7; }
+.tiles--weighted > .tile--medium { grid-column: span 5; }
+.tiles--weighted > .tile.tile--feature { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: start; }
+.tiles--weighted > .tile--feature .tile__media { margin: 16px; }
+.tiles--weighted > .tile--feature .tile__body { padding-top: 40px; }
+.tiles--weighted > .tile--feature .tile__title { font-size: clamp(56px, 4.6vw, 66px); }
+.tiles--weighted > .tile--medium .tile__title { font-size: clamp(36px, 3.3vw, 48px); }
+.tiles--weighted > .tile--small .tile__title { font-size: clamp(28px, 2.6vw, 38px); line-height: 1.05; }
+.tiles--weighted > .tile--small .tile__body { padding-left: 24px; padding-right: 24px; }
+@media (max-width: 900px) {
+  .tiles--weighted { grid-template-columns: minmax(0, 1fr); }
+  .tiles--weighted > .tile, .tiles--weighted > .tile.tile--feature { grid-column: auto; display: flex; }
+  .tiles--weighted > .tile--feature .tile__media { margin: 16px 16px 0; }
+  .tiles--weighted > .tile .tile__title { font-size: 40px; }
+}
