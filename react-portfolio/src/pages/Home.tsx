@@ -59,7 +59,7 @@ export default function Home() {
           <div className="sec-head">
             <div className="sec-head__main">
               <Kicker>Experience</Kicker>
-              <h2 id="experience-title" className="h-l balance">7+ years designing complex digital products.</h2>
+              <h2 id="experience-title" className="h-l balance">8+ years designing complex digital products.</h2>
             </div>
             <p className="mono-s">B2B SaaS · Financial software · Consumer technology</p>
           </div>

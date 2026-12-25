@@ -555,7 +555,7 @@ main.is-short ~ .dots, .is-short + .dots { display: none; }
 
 /* ---------- Timelines (Figma Playground, 10 Dic 2026) ----------
    Experience y About: sin líneas de prisma entre filas; un punto por hito y una línea vertical fina que los une. */
-.experience { gap: 48px; }
+.experience { gap: 100px; }
 .experience .job {
   position: relative; background-image: none !important; padding-block: 0;
   grid-template-columns: 160px 48px minmax(0, 1fr); gap: 0;
@@ -566,19 +566,20 @@ main.is-short ~ .dots, .is-short + .dots { display: none; }
   content: ''; position: absolute; left: 0; top: 16px; width: 10px; height: 10px; border-radius: 50%; background: #f4f4f5;
 }
 .experience .job:not(:last-child)::after {
-  content: ''; position: absolute; left: 164.5px; top: 21px; bottom: -48px; width: 1px; background: rgba(244, 244, 245, 0.14);
+  content: ''; position: absolute; left: 164.5px; top: 21px; bottom: -100px; width: 1px; background: rgba(244, 244, 245, 0.14);
 }
 .experience .job__body { display: flex; flex-direction: column; gap: 16px; max-width: 1040px; }
 .experience .job__head h3 { font-family: var(--serif); font-weight: 400; letter-spacing: -0.01em; }
 .experience .job__role { color: #f4f4f5; font-weight: 400; }
-.experience .job__body .body { color: #bdb9b3; }
+.experience .job__body .body { color: #bdb9b3; max-width: 617px; }
 @media (max-width: 900px) {
   .experience .job { grid-template-columns: 26px minmax(0, 1fr); row-gap: 6px; }
   .experience .job__years { grid-column: 2; grid-row: 1; padding-top: 0; }
   .experience .job__dot { grid-column: 1; grid-row: 1; }
   .experience .job__dot::before { top: 4px; }
   .experience .job__body { grid-column: 2; grid-row: 2; }
-  .experience .job:not(:last-child)::after { left: 4.5px; top: 9px; }
+  .experience { gap: 64px; }
+  .experience .job:not(:last-child)::after { left: 4.5px; top: 9px; bottom: -64px; }
 }
 
 .about__rows { gap: 24px; }

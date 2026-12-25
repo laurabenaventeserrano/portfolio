@@ -49,8 +49,8 @@ export const EXPERIENCE = [
     tags: ['B2B SaaS', 'Tax & accounting', 'Cloud', 'AI', 'Design systems', 'Complex workflows'],
   },
   {
-    // Cargos según LinkedIn (Laura, 17 Dic 2026)
-    company: 'frog / Telefónica', role: 'Interaction Designer · Senior Interaction Designer', years: '2019–2021',
+    // Rol según el Figma «Portfolio review» (Laura, 25 Dic 2026). En LinkedIn: Interaction Designer · Senior Interaction Designer
+    company: 'frog / Telefónica', role: 'Product Designer', years: '2019–2021',
     text: 'Designed multi-device experiences across mobile, TV and voice, including tools used by partners to build and manage interactive Living Apps.',
     tags: ['Mobile', 'Web', 'TV', 'Voice', 'Multi-device', 'Product design'],
   },
