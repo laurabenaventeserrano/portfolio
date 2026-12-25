@@ -6,7 +6,7 @@
   "pages": {
     "/": {
       "title": "Laura Benavente | Senior Product Designer · AI · Design Engineering",
-      "description": "Laura Benavente, Senior Product Designer. 7+ years designing complex digital products across B2B SaaS, financial software and consumer technology, with AI and design engineering.",
+      "description": "Laura Benavente, Senior Product Designer. 8+ years designing complex digital products across B2B SaaS, financial software and consumer technology, with AI and design engineering.",
       "src": [
         "src/pages/Home.tsx",
         "src/components/home",

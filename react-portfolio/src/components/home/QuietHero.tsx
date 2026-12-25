@@ -14,7 +14,8 @@ import '../../styles/quiet-hero.css';
 
 type Thing = { id: string; poster: string; src?: string; tilt: number };
 // before: la miniatura va delante de la palabra (no detrás), para que no queden las tres alineadas a la derecha
-type Token = { text: string; href?: string; thing?: Thing; before?: boolean };
+// br: la palabra empieza línea nueva
+type Token = { text: string; href?: string; thing?: Thing; before?: boolean; br?: boolean };
 
 const THINGS: Record<string, Thing> = {
   laura: { id: 'laura', poster: '/images/laurabenavente.jpeg', tilt: -7 },
@@ -22,15 +23,21 @@ const THINGS: Record<string, Thing> = {
   engineers: { id: 'engineers', src: '/craft/blueprint-camera-scroll.mp4', poster: '/craft/blueprint-camera-scroll.jpg', tilt: -4 },
 };
 
-// H1: cada token es una palabra (o un enlace) que se enciende de una vez
+// Cada token es una palabra (o un enlace) que se enciende de una vez
+// Titular de Laura (25 Dic 2026): H1 "Hello! I'm Laura. / A Product Designer who engineers."
 const TITLE: Token[] = [
   { text: 'Hello!' }, { text: 'I’m' }, { text: 'Laura', href: '#about' }, { text: '.', thing: THINGS.laura },
-  { text: 'A' }, { text: 'product designer', href: '#work', thing: THINGS.designer, before: true },
-  { text: 'who' }, { text: 'engineers', href: '#craft' }, { text: '.', thing: THINGS.engineers },
+  { text: 'A', br: true }, { text: 'Product' }, { text: 'Designer' }, { text: 'who' }, { text: 'engineers' }, { text: '.' },
+];
+// Debajo, más pequeña: "I help companies create meaningful experiences powered by AI"
+const LINE: Token[] = [
+  { text: 'I' }, { text: 'help' }, { text: 'companies' }, { text: 'create' }, { text: 'meaningful' },
+  { text: 'experiences', href: '#work', thing: THINGS.designer, before: true },
+  { text: 'powered' }, { text: 'by' }, { text: 'AI', href: '#craft', thing: THINGS.engineers },
 ];
 
-// "Hello! I’m Laura." y el retrato ya salen encendidos: quien llega lo lee sin hacer scroll
-const ALWAYS_ON = 4;
+// El H1 entero (y el retrato) sale encendido: quien llega lee quién es sin hacer scroll. Con el scroll se enciende la segunda línea
+const ALWAYS_ON = TITLE.length;
 
 function Word({ t }: { t: Token }) {
   return t.href ? <a href={t.href} className="say__w say__link">{t.text}</a> : <span className="say__w">{t.text}</span>;
@@ -91,8 +98,8 @@ function Tokens({ list }: { list: Token[] }) {
       {list.map((t, i) => (
         <Fragment key={i}>
           {/* El punto va pegado a la palabra anterior; lo demás lleva espacio delante */}
-          {/* "A" nunca se queda sola al final de una línea: va pegada a "product designer" */}
-          {i > 0 && t.text !== '.' && (list[i - 1].text === 'A' ? '\u00a0' : ' ')}
+          {/* "by" nunca se queda sola al final de una línea (va pegada a "AI"), ni "who" (va con "engineers.") */}
+          {t.br ? <br /> : i > 0 && t.text !== '.' && (['A', 'by', 'who'].includes(list[i - 1].text) ? '\u00a0' : ' ')}
           {/* La miniatura va pegada a su palabra: nunca se queda sola al principio de una línea */}
           {t.thing
             ? <span className="say__glue">{t.before
@@ -152,6 +159,8 @@ export default function QuietHero() {
       <div className="hero-say__stage">
         <div className="say">
           <h1 id="hero-title" className="say__h1"><Tokens list={TITLE} /></h1>
+          {/* Laura la pidió como h3; es un h2 para no saltar niveles (el primer título después del h1). Se ve como una línea secundaria */}
+          <h2 className="say__line"><Tokens list={LINE} /></h2>
         </div>
         <p className="hero-say__links">
           {/* Botón ghost del sistema (pill--line: solo el contorno prisma) */}

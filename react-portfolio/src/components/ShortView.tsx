@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { EXPERIENCE, LINKS, WORK } from '../content/site';
+import { EXPERIENCE, LINKS, WORK, WORK_COUNT } from '../content/site';
 
 /*
   Versión corta: todo el portfolio en una sola pantalla.
@@ -14,7 +14,7 @@ export default function ShortView() {
         <div className="short__intro">
           <p className="kicker">Senior Product Designer · Design engineer · B2B SaaS · AI</p>
           <h1 className="short__title">Hello! I’m Laura.<br />A product designer who engineers.</h1>
-          <p className="short__lead">7+ years designing complex digital products across B2B SaaS, financial software and consumer technology.</p>
+          <p className="short__lead">8+ years designing complex digital products across B2B SaaS, financial software and consumer technology.</p>
           <div className="short__actions">
             <a href={LINKS.email} className="pill pill--dark">Contact me →</a>
             <a href={LINKS.cv} className="pill pill--line">Download CV ↗</a>
@@ -23,7 +23,7 @@ export default function ShortView() {
         </div>
 
         <div className="short__side">
-          <p className="short__label">Selected work · {String(WORK.length).padStart(2, '0')} cases</p>
+          <p className="short__label">Selected work · {WORK_COUNT}</p>
           <ol className="short__work">
             {WORK.map((w) => (
               <li key={w.num}>

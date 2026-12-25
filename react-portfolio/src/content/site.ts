@@ -127,9 +127,15 @@ export const WORK: {
   }] : [])),
 ];
 
+/* «05 cases · 1 craft project»: la tarjeta de Craft sale en Selected work, pero nunca cuenta como caso */
+const pad = (n: number) => String(n).padStart(2, '0');
+const CASES = WORK.filter((w) => !w.eyebrow).length;
+const CRAFTS = WORK.length - CASES;
+export const WORK_COUNT = `${pad(CASES)} cases${CRAFTS ? ` · ${CRAFTS} craft project${CRAFTS > 1 ? 's' : ''}` : ''}`;
+
 export const FACTS: [string, string][] = [
   // Datos según LinkedIn, la fuente de verdad (Laura, 17 Dic 2026)
-  ['Experience', '7+ years'],
+  ['Experience', '8+ years'],
   ['Degree', 'Digital Design'],
   ['Bootcamp', 'UX / UI Design'],
   ['Master’s', 'Graphic and Web Design'],

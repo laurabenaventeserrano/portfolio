@@ -8,7 +8,7 @@ import CraftSection from '../components/home/CraftSection';
 import { CRAFT } from '../content/craft';
 import { ENGINEERING } from '../content/engineering';
 import EngineeringSection from '../components/home/EngineeringSection';
-import { ABOUT_ROWS, EXPERIENCE, FACTS, WORK } from '../content/site';
+import { ABOUT_ROWS, EXPERIENCE, FACTS, WORK, WORK_COUNT } from '../content/site';
 import { useActiveSection } from '../lib/hooks';
 import { useHomeStory } from '../motion/useHomeStory';
 import type { FieldOptions } from '../lib/particles';
@@ -87,7 +87,7 @@ export default function Home() {
         <div className="container stack gap-48">
           <div className="sec-head">
             <div className="sec-head__main">
-              <Kicker>Work · 05 cases</Kicker>
+              <Kicker>Work · {WORK_COUNT}</Kicker>
               <h2 id="work-title" className="h-xl">Selected work</h2>
             </div>
             <p className="mono-s muted">Wolters Kluwer · Adsolut · frog / Telefónica</p>

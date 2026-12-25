@@ -25,7 +25,12 @@
   font-size: clamp(40px, 6.7vw, 96px); line-height: 1.1; letter-spacing: -0.02em;
 }
 .say__glue { white-space: nowrap; }
-.say__h1 { display: inline; margin: 0; font: inherit; letter-spacing: inherit; color: inherit; }
+.say__h1 { display: block; margin: 0; font: inherit; letter-spacing: inherit; color: inherit; }
+/* Segunda línea (25 Dic 2026): la misma Libertinus, a tamaño de título medio, debajo del H1. Las miniaturas van en em y se escalan con ella */
+.say__line {
+  margin: clamp(16px, 2.6vh, 32px) auto 0; max-width: 22em; text-wrap: balance;
+  font: inherit; font-size: clamp(28px, 3.4vw, 48px); line-height: 1.2; letter-spacing: -0.015em; color: inherit;
+}
 
 .say__w { transition: color 280ms var(--q-ease); }
 .hero-say.is-live .say__w { color: var(--q-off); }
@@ -63,6 +68,7 @@
   .hero-say.is-live { height: 150svh; }
   /* El tamaño sigue al ancho: la línea más larga ("A [miniatura] product designer") deja siempre 20 px de margen a cada lado */
   .say { line-height: 1.14; font-size: min(40px, 9.2vw); }
+  .say__line { font-size: min(26px, 6.4vw); line-height: 1.25; }
 }
 @media (prefers-reduced-motion: reduce) { .say__w, .say__link, .say__thing { transition: none; } }
 
