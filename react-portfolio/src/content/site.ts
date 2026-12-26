@@ -13,6 +13,7 @@ export const LINKS = {
   arcana: 'https://laurabenavente.com/lab/arcana/',
   camera: 'https://laurabenavente.com/lab/camera/',
   listeningRoom: 'https://laurabenavente.com/lab/listening-room/',
+  sobremesa: 'https://laurabenavente.com/lab/la-sobremesa/',
   golosina: 'https://laurabenaventeserrano.github.io/Golosina/',
 };
 
