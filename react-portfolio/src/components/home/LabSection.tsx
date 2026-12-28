@@ -55,6 +55,14 @@ const PASSES: Pass[] = [
     cursor: 'Grab a glass', video: '/craft/la-sobremesa.mp4', poster: '/images/lab-la-sobremesa.jpg',
     label: 'La Sobremesa running: a wine-glass cursor moves over the hero video, then the page scrolls through the menu with a gilda as cursor, the photos drifting over “Nos gustan los planes sin prisas”, the dark quote and the red footer.',
   },
+  {
+    // No AI Slop (26 Dec 2026). Landing del workshop de Having Fun With AI. Textos nuevos, pendientes de Laura.
+    // La página vive en lab/no-ai-slop/ (repo laurabenaventeserrano/no-ai-slop). Vídeo: grabación de la página a 1440×900.
+    id: 'pass-7', title: 'No AI Slop', sub: 'Workshop landing page', stack: 'HTML · Canvas 2D · dithering · built with Claude Code',
+    href: LINKS.noAiSlop, cta: 'Scatter the rose ↗',
+    cursor: 'Scatter the rose', video: '/craft/no-ai-slop.mp4', poster: '/images/lab-no-ai-slop.jpg',
+    label: 'The No AI Slop landing page: a dried rose in black dithered dots leans toward the cursor, green callouts open the five steps of the method, a click scatters the petals into dust, then the page scrolls through the programme.',
+  },
 ];
 
 export default function LabSection() {

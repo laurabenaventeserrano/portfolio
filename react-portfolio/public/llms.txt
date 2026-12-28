@@ -1,0 +1,31 @@
+# Laura Benavente
+
+> Senior Product Designer (AI Product Design · Design Systems · Design Engineering). 8+ years designing complex digital products across B2B SaaS, financial software and consumer technology. Based in Madrid, Spain; works remotely with international teams. "I design the product and the system behind it."
+
+## Profile
+
+- Looking for: Senior Product Designer, AI Product Designer or Design Engineer roles, preferably B2B SaaS, fully remote.
+- Experience: Wolters Kluwer, Senior Product Designer (June 2021 – July 2026, international, remote): accounting, tax and practice management software (CCH iFirm, Adsolut Accounting). frog, Product Designer (February 2019 – June 2021, Madrid): multi-device products for Telefónica (mobile, desktop, TV, voice). Freelance front-end and graphic design (2018 – 2019). Started in accounting (2008 – 2010).
+- Skills: end-to-end product design, discovery, user research, usability testing, interaction design, design systems and tokens, prototyping in code, AI product design, human-AI interaction, accessibility.
+- Tools: Figma (variables, Figma Make), Claude Code, Cursor, GitHub Copilot, VS Code, React, TypeScript, HTML, CSS, Git.
+- Education: Bachelor's Degree in Digital Design and Creation (UOC); UX/UI Design Bootcamp (Neoland); Master in Design and Front-end Development (Aula Creactiva).
+- Languages: Spanish (native), English (C1–C2), Dutch (B1).
+
+## Case studies
+
+- [AI-Powered Customer Communications](https://laurabenavente.com/work/ai-customer-communications): reframed a document-editing brief into AI-assisted drafting with human review. Validated with 3 of 3 customers; MVP released in Canada.
+- [AI-Powered Client Data Migration](https://laurabenavente.com/work/ai-client-data-migration): AI categorizes migrated data with a confidence score and flags uncertain entries for review. Around 80% accuracy; review went from a full day to minutes. Design + build.
+- [CCH iFirm Cloud Migration](https://laurabenavente.com/work/cch-ifirm-cloud-migration): six products, five markets, one design system. Deep linking with client context; 4 of 5 customers completed the task on their own in about 10 seconds.
+- [AI Contextual Assistant for CCH iFirm](https://laurabenavente.com/work/ifirm-ai-contextual-assistant): future concept, not shipped. An AI sidebar that keeps client context for the user.
+- [Multi-device Product Design for Telefónica](https://laurabenavente.com/work/telefonica-multi-device): Smart WiFi, Secure Connection and Living Apps across mobile, web and TV. −12% call-centre calls after the 2019 release.
+
+## Design engineering
+
+- [AI Document Review](https://laurabenavente.com/craft/ai-document-review): prototyped in React with Claude Code, refined in Figma with design tokens and variables, then brought back to code.
+- [Design system and Lucide Sync](https://laurabenavente.com/craft/lucide-sync): a two-brand design system (4 modes, 215 variables) rebuilt with a naming standard, and an open-source Figma plugin in TypeScript.
+
+## Links
+
+- [Portfolio](https://laurabenavente.com/)
+- [LinkedIn](https://www.linkedin.com/in/laura-benavente-serrano/)
+- [GitHub](https://github.com/laurabenaventeserrano)

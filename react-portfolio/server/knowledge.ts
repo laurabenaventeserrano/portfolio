@@ -239,6 +239,7 @@ A skill is a set of written instructions that teaches the AI how to do one kind 
 - Blueprint Camera: scrollytelling experiment (HTML · SVG · JavaScript · built with Claude Code).
 - Dot portrait: interactive portrait (TypeScript · Canvas 2D).
 - The Listening Room: vinyl turntable experiment (React · Motion · Web Audio · built with Claude Code). Pick a record and play a song.
+- No AI Slop: landing page for my 4-hour, on-site workshop "No AI Slop. Build a website that stands out" (HTML · Canvas 2D · dithering · built with Claude Code). A dried rose drawn in dithered dots follows the cursor; a click scatters it.
 - This portfolio itself is built in React and TypeScript, with AI-assisted development.
 
 `;
