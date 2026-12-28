@@ -22,7 +22,7 @@
 .say {
   max-width: 1146px; margin: 0; text-align: center; text-wrap: balance;
   font-family: var(--serif); font-weight: 400; color: var(--ink);
-  font-size: clamp(40px, 6.7vw, 96px); line-height: 1; letter-spacing: -0.02em;
+  font-size: clamp(40px, 6.7vw, 96px); line-height: 0.92; letter-spacing: -0.02em;
 }
 .say__glue { white-space: nowrap; }
 .say__h1 { display: block; margin: 0; font: inherit; letter-spacing: inherit; color: inherit; }
@@ -60,7 +60,7 @@
 @media (max-width: 700px) {
   .hero-say.is-live { height: 150svh; }
   /* El tamaño sigue al ancho: la línea más larga ("A [miniatura] product designer") deja siempre 20 px de margen a cada lado */
-  .say { line-height: 1.04; font-size: min(40px, 9.2vw); }
+  .say { line-height: 0.96; font-size: min(40px, 9.2vw); }
   .say__line { font-size: min(26px, 6.4vw); line-height: 1.16; }
 }
 @media (prefers-reduced-motion: reduce) { .say__w, .say__link, .say__thing { transition: none; } }
