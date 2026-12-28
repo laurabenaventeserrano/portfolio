@@ -14,6 +14,7 @@ export const LINKS = {
   camera: 'https://laurabenavente.com/lab/camera/',
   listeningRoom: 'https://laurabenavente.com/lab/listening-room/',
   sobremesa: 'https://laurabenavente.com/lab/la-sobremesa/',
+  noAiSlop: 'https://laurabenavente.com/lab/no-ai-slop/',
   golosina: 'https://laurabenaventeserrano.github.io/Golosina/',
 };
 
