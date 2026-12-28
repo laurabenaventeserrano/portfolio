@@ -13,6 +13,9 @@
 /* Encima del vídeo de una tarjeta vuelve el cursor propio con su tag (CursorLabel.tsx) */
 .has-cursor-label .lab-wheel__stage .lab-wheel__card .media, .has-cursor-label .lab-wheel__stage .lab-wheel__card .media *,
 .has-cursor-label .lab-wheel__stage:active .lab-wheel__card .media, .has-cursor-label .lab-wheel__stage:active .lab-wheel__card .media * { cursor: none !important; }
+/* …con la mano del sistema a su lado, porque la tarjeta se puede abrir */
+.has-cursor-label.is-pointing .lab-wheel__stage .lab-wheel__card .media, .has-cursor-label.is-pointing .lab-wheel__stage .lab-wheel__card .media * { cursor: pointer !important; }
+.has-cursor-label.is-pointing .lab-wheel__stage:active .lab-wheel__card .media, .has-cursor-label.is-pointing .lab-wheel__stage:active .lab-wheel__card .media * { cursor: grabbing !important; }
 /* Ruleta: cilindro visto de frente y sin perspectiva, para que todas las tarjetas tengan la misma altura
    y queden alineadas arriba y abajo; al girar solo se estrechan */
 .lab-wheel__card { backface-visibility: hidden; }

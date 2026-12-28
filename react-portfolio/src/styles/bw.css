@@ -67,10 +67,12 @@ body { font-size: 17px; line-height: 1.6; }
 
 /* ---------- Cursor: bolita lila, tag que cambia con el contenido y barra de texto ---------- */
 .has-cursor-label, .has-cursor-label * { cursor: none !important; }
+/* Sobre algo que se puede abrir: la mano del sistema, para ver dónde se apunta. La tag va a su lado (CursorLabel.tsx) */
+.has-cursor-label.is-pointing, .has-cursor-label.is-pointing * { cursor: pointer !important; }
 .cursor-label { display: none; }
 .lb-cursor { position: fixed; left: 0; top: 0; z-index: 1000; pointer-events: none; will-change: transform; }
 .lb-cursor__dot {
-  position: absolute; left: 0; top: 0; transform: translate(-50%, -50%);
+  position: absolute; left: 0; top: 0; transform: translate(16px, 14px);
   display: flex; align-items: center; justify-content: center; gap: 8px; overflow: hidden; white-space: nowrap;
   box-sizing: border-box; height: 16px; padding: 0; border: 0 solid #242424; border-radius: 999px;
   background: #FFFFFF; color: #242424;

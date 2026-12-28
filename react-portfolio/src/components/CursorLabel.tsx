@@ -6,8 +6,9 @@ import { usePrefersReducedMotion } from '../lib/hooks';
   · En reposo: un punto negro relleno y un anillo de prisma de 1px alrededor (como sarahkadlecek.com).
     El punto sigue al ratón casi pegado (0,55 por fotograma) y el anillo, con un pelín de retraso (0,35).
     Sobre las secciones negras el punto se vuelve blanco.
-  · Sobre cualquier cosa que se pueda abrir, la bolita se abre en una tag lila con un texto
-    que cambia con el contenido ("Untangle it", "Say hi", "Go check!"…), nunca repite el botón.
+  · Sobre cualquier cosa que se pueda abrir sale la mano del sistema, justo donde se apunta, y a su lado una tag
+    con un texto que cambia con el contenido ("Untangle it", "Say hi", "Go check!"…), nunca repite el botón.
+    La tag va abajo a la derecha de la mano; en los bordes de la ventana pasa al otro lado (Laura, 28 Dic 2026).
   · Sobre texto, la bolita se convierte en una barra de texto lila: gigante, a la medida de la letra,
     en H1 y H2; un 20 % más grande que la normal en el resto.
   · Solo con ratón. En pantallas táctiles no aparece.
@@ -42,6 +43,11 @@ function labelFor(el: HTMLElement): string {
   return 'Take me there';
 }
 
+/* Separación entre la punta de la mano y la tag, y alto de la tag (bw.css) */
+const GAP = { right: 16, left: 12, below: 14, above: 8, edge: 8 };
+const TAG_H = 40;
+const tagWidth = (text: string) => Math.round(text.length * 8.4 + 60);
+
 type Caret = { h: number; w: number; bar: number } | null;
 
 export default function CursorLabel() {
@@ -49,6 +55,7 @@ export default function CursorLabel() {
   const restRef = useRef<HTMLDivElement>(null);
   const ringRef = useRef<HTMLSpanElement>(null);
   const pointRef = useRef<HTMLSpanElement>(null);
+  const tagRef = useRef<HTMLSpanElement>(null);
   const [label, setLabel] = useState<string | null>(null);
   const [text, setText] = useState('Take me there');
   const [arrow, setArrow] = useState('↗');
@@ -65,9 +72,10 @@ export default function CursorLabel() {
   }, []);
 
   useEffect(() => {
-    const el = ref.current, rest = restRef.current, ring = ringRef.current, point = pointRef.current;
-    if (!enabled || !el || !rest || !ring || !point) return;
-    document.documentElement.classList.add('has-cursor-label');
+    const el = ref.current, rest = restRef.current, ring = ringRef.current, point = pointRef.current, tag = tagRef.current;
+    if (!enabled || !el || !rest || !ring || !point || !tag) return;
+    const root = document.documentElement;
+    root.classList.add('has-cursor-label');
     let tx = -200, ty = -200, x = tx, y = ty, raf = 0, cur: string | null = null, ck = '';
     let dx = tx, dy = ty, rx = tx, ry = ty, dark = false;
 
@@ -81,7 +89,7 @@ export default function CursorLabel() {
       let hit: HTMLElement | null = null, textEl: HTMLElement | null = null;
       // Sobre la rueda de Having fun manda la mano del sistema (lab-wheel.css): el cursor propio se esconde,
       // salvo encima del vídeo de una tarjeta, donde sale su tag ("Stretch the gum", "Play prototype"…) (Laura, 26 Nov 2026)
-      if (stack[0]?.closest('.lab-wheel__stage') && !stack[0]?.closest('.lab-wheel__card .media')) { if (cur !== null || ck) { cur = null; ck = ''; setLabel(null); setCaret(null); } setVis(false); return; }
+      if (stack[0]?.closest('.lab-wheel__stage') && !stack[0]?.closest('.lab-wheel__card .media')) { if (cur !== null || ck) { cur = null; ck = ''; setLabel(null); setCaret(null); root.classList.remove('is-pointing'); } setVis(false); return; }
       const onDark = !!stack[0]?.closest('.is-dark');
       if (onDark !== dark) { dark = onDark; rest.classList.toggle('is-inv', dark); }
       for (const n of stack) {
@@ -103,6 +111,7 @@ export default function CursorLabel() {
       const next = hit ? labelFor(hit) : null;
       if (next !== cur) {
         cur = next; setLabel(next);
+        root.classList.toggle('is-pointing', !!next);
         if (next && hit) { setText(next); setArrow((hit.getAttribute('href') || '').startsWith('#') ? '↓' : '↗'); }
       }
       let c: Caret = null;
@@ -119,7 +128,7 @@ export default function CursorLabel() {
       const key = c ? `${c.h}` : '';
       if (key !== ck) { ck = key; setCaret(c); }
     };
-    const leave = () => { cur = null; ck = ''; setLabel(null); setCaret(null); setVis(false); };
+    const leave = () => { cur = null; ck = ''; root.classList.remove('is-pointing'); setLabel(null); setCaret(null); setVis(false); };
     window.addEventListener('pointermove', move, { passive: true });
     document.addEventListener('pointerleave', leave);
 
@@ -128,6 +137,11 @@ export default function CursorLabel() {
       const k = reduced ? 1 : 0.45;
       x += (tx - x) * k; y += (ty - y) * k;
       el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+      if (cur) {
+        const toLeft = tx + GAP.right + tagWidth(cur) + GAP.edge > window.innerWidth && tx - GAP.left - tagWidth(cur) > GAP.edge;
+        const above = ty + GAP.below + TAG_H + GAP.edge > window.innerHeight;
+        tag.style.transform = `translate(${toLeft ? `calc(-100% - ${GAP.left}px)` : `${GAP.right}px`}, ${above ? `calc(-100% - ${GAP.above}px)` : `${GAP.below}px`})`;
+      }
       // Reposo: el punto como la referencia; el anillo, con menos retraso que en ella (0,16), para que se use bien
       const kd = reduced ? 1 : 0.55, kr = reduced ? 1 : 0.35;
       dx += (tx - dx) * kd; dy += (ty - dy) * kd;
@@ -141,19 +155,19 @@ export default function CursorLabel() {
       cancelAnimationFrame(raf);
       window.removeEventListener('pointermove', move);
       document.removeEventListener('pointerleave', leave);
-      document.documentElement.classList.remove('has-cursor-label');
+      root.classList.remove('has-cursor-label', 'is-pointing');
     };
   }, [enabled, reduced]);
 
   if (!enabled) return null;
-  const width = label ? Math.round(text.length * 8.4 + 60) : 16;
+  const width = label ? tagWidth(text) : 16;
   return (<>
     <div ref={restRef} className={`lb-rest${vis && !label && !caret ? ' is-on' : ''}`} aria-hidden="true">
       <span ref={ringRef} className="lb-rest__ring" />
       <span ref={pointRef} className="lb-rest__dot" />
     </div>
     <div ref={ref} className="lb-cursor" aria-hidden="true">
-      <span className={`lb-cursor__dot${vis && !caret && label ? ' is-vis' : ''}${label ? ' is-on' : ''}`} style={{ width }}>
+      <span ref={tagRef} className={`lb-cursor__dot${vis && !caret && label ? ' is-vis' : ''}${label ? ' is-on' : ''}`} style={{ width }}>
         <span className="lb-cursor__t">{text}</span><span className="lb-cursor__t lb-cursor__arrow">{arrow}</span>
       </span>
       <span className={`lb-cursor__caret${vis && caret ? ' is-on' : ''}`}>
