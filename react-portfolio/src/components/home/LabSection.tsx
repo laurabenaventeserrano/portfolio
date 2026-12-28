@@ -25,16 +25,6 @@ const PASSES: Pass[] = [
     label: 'A hand tracked by the webcam pinches and stretches a glossy red 3D shape over the words “Having fun with AI”.',
   },
   {
-    id: 'pass-1', title: 'Postcard maker', sub: 'AI prototype', stack: 'Vanilla JS · Canvas 2D · zero deps · built with Claude Code',
-    video: '/video/lab-postal.mp4', poster: '/images/lab-postal.jpg', href: LINKS.postcard, cta: 'Play AI prototype ↗',
-    label: 'The postcard maker running: choose a template, place a photo, filter it, write the message and flip the card over.',
-  },
-  {
-    id: 'pass-2', title: 'Arcana', sub: 'One question · one card', stack: 'Vanilla JS · own reading engine · EN / ES',
-    video: '/video/lab-arcana.mp4', poster: '/images/lab-arcana.jpg', href: LINKS.arcana, cta: 'Draw a card ↗',
-    label: 'Arcana running: a spread of illustrated tarot cards, one drawn and turned over to answer the question.',
-  },
-  {
     // Textos nuevos (26 Nov 2026), pendientes de Laura. La página vive en lab/camera/.
     id: 'pass-3', title: 'Blueprint Camera', sub: 'Scrollytelling experiment', stack: 'HTML · SVG · JavaScript · built with Claude Code',
     href: LINKS.camera, cta: 'Build the camera ↗',
@@ -57,6 +47,14 @@ const PASSES: Pass[] = [
     cursor: 'Play a song', video: '/craft/tocadiscos-prototype.mp4', poster: '/images/lab-listening-room.jpg',
     label: 'The Listening Room running: a record is dragged from a pile of sleeves onto a drawn turntable, the tonearm lowers and a 30-second preview plays.',
   },
+  {
+    // La Sobremesa (25 Dec 2026). Textos propuestos por Claude y aprobados por Laura. La página vive en lab/la-sobremesa/
+    // (copia de ~/Documents/havingfunwithai/lanuevapecora/propuesta). Vídeo: grabación de la página a 1280×800.
+    id: 'pass-6', title: 'La Sobremesa', sub: 'Restaurant website concept', stack: 'HTML · CSS · JS · Lenis · built with Claude Code',
+    href: LINKS.sobremesa, cta: 'Grab a glass ↗',
+    cursor: 'Grab a glass', video: '/craft/la-sobremesa.mp4', poster: '/images/lab-la-sobremesa.jpg',
+    label: 'La Sobremesa running: a wine-glass cursor moves over the hero video, then the page scrolls through the menu with a gilda as cursor, the photos drifting over “Nos gustan los planes sin prisas”, the dark quote and the red footer.',
+  },
 ];
 
 export default function LabSection() {
@@ -66,11 +64,11 @@ export default function LabSection() {
     <section id="lab" className="section section--accent" aria-labelledby="lab-title">
       <div className="container lab">
         <div className="lab__head">
-          <h2 id="lab-title" className="h-xl">Having fun with AI</h2>
-          <p className="lead">Small experiments. Working prototypes.</p>
+          <h2 id="lab-title" className="h-xl">Experiments</h2>
+          <p className="lead lab__lead">Small experiments. Working prototypes.</p>
           <a href={LINKS.instagram} className="text-link">@havingfunwithai_ ↗</a>
         </div>
-        <LabWheel count={PASSES.length} label="Having fun with AI experiments">
+        <LabWheel count={PASSES.length} label="Experiments">
           {(i, wasDrag, copy, near) => {
             const p = PASSES[i];
             return (
@@ -86,7 +84,7 @@ export default function LabSection() {
                     </dl>
                   )}
                 </div>
-                {p.href && <a href={p.href} className="pass__link sr-only">{p.cta}</a>}
+                {p.href && <a href={p.href} className="pass__link sr-only" tabIndex={copy ? -1 : undefined}>{p.cta}</a>}
                 {p.play && !copy && <button type="button" className="sr-only" onClick={() => setPlaying(true)}>{p.cta}</button>}
               </article>
             );

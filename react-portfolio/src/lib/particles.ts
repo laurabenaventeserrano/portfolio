@@ -30,7 +30,7 @@ interface Particle {
 }
 
 const THEMES = {
-  dark: { ink: '#FFFFFF', accent: '#E7BFFF', accShare: 0.12 },
+  dark: { ink: '#FFFFFF', accent: '#FFFFFF', accShare: 0 },
   light: { ink: '#0E0E0C', accent: '#0E0E0C', accShare: 0 },
 } as const;
 

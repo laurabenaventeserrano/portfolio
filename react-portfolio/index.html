@@ -3,6 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Copia estática de la página (scripts/prerender.mjs) para quien no ejecuta JavaScript: buscadores, IAs,
+         lectores sin JS. Con JavaScript se oculta y React pinta la página como siempre (auditoría 10 Dic 2026) -->
+    <script>document.documentElement.classList.add('js')</script>
+    <style>.js [data-prerender] { display: none !important; }</style>
     <!-- Google Tag Manager: el mismo contenedor que la version anterior -->
     <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
     new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],

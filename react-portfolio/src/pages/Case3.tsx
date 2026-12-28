@@ -11,7 +11,7 @@ export default function Case3() {
         title="AI-Powered Client Data Migration"
         hook="An AI powered flow to migrate client data from competitor software."
         company="Adsolut Accounting"
-        role="Product Designer · Design + build"
+        role="Senior Product Designer · Design + build"
         status="Shipped"
         tags={['AI product design', 'Design + build', 'Prototyping']}
       />
@@ -59,7 +59,7 @@ export default function Case3() {
       </CaseSection>
 
       <CaseSection num="09" label="My contribution">
-        <p className="lead">Product designer on the team. Problem definition, AI interaction model, requirements and IDE skills, prototype review, visual design in the design system and developer documentation.</p>
+        <p className="lead">Senior product designer on the team. Problem definition, AI interaction model, requirements and IDE skills, prototype review, visual design in the design system and developer documentation.</p>
       </CaseSection>
 
       <CaseNote>Screens are from the prototype and the client data is fictional.</CaseNote>

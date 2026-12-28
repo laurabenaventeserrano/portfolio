@@ -17,7 +17,10 @@ const PAGES: Record<string, string> = {
   '/work/cch-ifirm-cloud-migration': 'Case 01, CCH iFirm Cloud Migration',
   '/work/ai-customer-communications': 'Case 02, AI-Powered Customer Communications',
   '/work/ai-client-data-migration': 'Case 03, AI-Powered Client Data Migration',
-  '/work/telefonica-multi-device': 'Case 04, Multi-device Product Design for Telefónica',
+  '/work/ifirm-ai-contextual-assistant': 'Case 04, AI Contextual Assistant for CCH iFirm (concept)',
+  '/work/telefonica-multi-device': 'Case 05, Multi-device Product Design for Telefónica',
+  '/craft/ai-document-review': 'the Craft project AI Document Review',
+  '/craft/lucide-sync': 'the Craft project Design System Laura / Maux and Lucide Sync',
 };
 
 interface Turn { role: 'user' | 'assistant'; content: string }

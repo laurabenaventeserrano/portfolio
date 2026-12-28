@@ -2,7 +2,7 @@
    Blanco y negro + Libertinus
    Una sola capa encima de global.css: colores en blanco y negro,
    Libertinus Serif como fuente principal y Geist Mono para etiquetas.
-   El lila queda solo en el cursor y en los estados hover.
+   Sin lila: los hovers rellenan en gris neutro.
    ========================================================= */
 
 :root {
@@ -10,7 +10,7 @@
   --paper: #ffffff;
   --soft: #f2f2f2;
   --soft-2: #e6e6e6;
-  --accent: #E7BFFF;        /* solo cursor y hover */
+  --accent: #F4F4F5;        /* relleno de hover, gris neutro: sin lila (Laura, 17 Dic 2026) */
   --muted: #5c5c5c;
   --body: #3d3d3d;
   --muted-d: #a3a3a3;
@@ -73,13 +73,13 @@ body { font-size: 17px; line-height: 1.6; }
   position: absolute; left: 0; top: 0; transform: translate(-50%, -50%);
   display: flex; align-items: center; justify-content: center; gap: 8px; overflow: hidden; white-space: nowrap;
   box-sizing: border-box; height: 16px; padding: 0; border: 0 solid #242424; border-radius: 999px;
-  background: #C58CF2; color: #242424;
+  background: #FFFFFF; color: #242424;
   font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
   opacity: 0;
   transition: width .2s ease-out, height .2s ease-out, background-color .2s ease-out, border-width .2s ease-out, opacity .2s ease-out, box-shadow .2s ease-out;
 }
 .lb-cursor__dot.is-vis { opacity: 1; }
-.lb-cursor__dot.is-on { height: 40px; padding: 0 16px; border-width: 1.5px; background: #E7BFFF; box-shadow: 0 10px 24px rgba(36, 36, 36, 0.16); }
+.lb-cursor__dot.is-on { height: 40px; padding: 0 16px; border-width: 1.5px; background: #FFFFFF; box-shadow: 0 10px 24px rgba(36, 36, 36, 0.16); }
 .lb-cursor__t { opacity: 0; transition: opacity .15s; }
 .lb-cursor__arrow { font-size: 14px; letter-spacing: 0; }
 .lb-cursor__dot.is-on .lb-cursor__t { opacity: 1; transition-delay: .08s; }
@@ -88,7 +88,7 @@ body { font-size: 17px; line-height: 1.6; }
   display: flex; flex-direction: column; align-items: center; opacity: 0; transition: opacity .12s;
 }
 .lb-cursor__caret.is-on { opacity: 1; }
-.lb-cursor__caret > span { display: block; background: #C58CF2; }
+.lb-cursor__caret > span { display: block; background: #111111; }
 @media (prefers-reduced-motion: reduce) { .lb-cursor__dot, .lb-cursor__t, .lb-cursor__caret { transition: none; } }
 
 /* ---------- Cards de Selected work: primero el vídeo, después el título ---------- */
@@ -118,8 +118,8 @@ body { font-size: 17px; line-height: 1.6; }
 /* ---------- Prueba: las líneas en prisma (Visual Identity V1) ----------
    Las siete paradas solo como línea fina: separadores, reglas y filas. Nunca como relleno. */
 :root {
-  --p1: #1E2A78; --p2: #2F5FD0; --p3: #2FA7C4; --p4: #63BE6E; --p5: #E3C64B; --p6: #E8834B; --p7: #E2436B;
-  --prism: linear-gradient(90deg, var(--p1) 0%, var(--p2) 18%, var(--p3) 36%, var(--p4) 53%, var(--p5) 70%, var(--p6) 85%, var(--p7) 100%);
+  --p1: #1E2A78; --p2: #2F5FD0; --p3: #2FA7C4; --p4: #63BE6E; --p5: #E3C64B; --p6: #E8834B; /* sin --p7 rosa (Laura, 17 Dic 2026) */
+  --prism: linear-gradient(90deg, var(--p1) 0%, var(--p2) 20%, var(--p3) 40%, var(--p4) 60%, var(--p5) 80%, var(--p6) 100%);
 }
 /* Línea arriba */
 .section--line, .job, .fact, .about__rows > div, .contact__grid, .contact__bottom, .pass__row,
@@ -231,13 +231,13 @@ body { background: var(--lb-cream); color: var(--lb-cream-ink); }
 /* Terciario (enlace): sin borde ni fondo; al pasar, una línea corta de prisma debajo */
 .text-link { padding-bottom: 2px; text-decoration: none !important; background: none; }
 .text-link:hover { background: var(--prism-sm) bottom left / 100% 1px no-repeat; }
-:root { --prism-sm: linear-gradient(90deg, var(--p2), var(--p4), var(--p5), var(--p7)); }
+:root { --prism-sm: linear-gradient(90deg, var(--p2), var(--p4), var(--p5), var(--p6)); }
 
 /* Menú de puntos legible también sobre las secciones oscuras */
 .dots ol { background: var(--lb-cream); border: 1px solid var(--line); }
 
 /* ---------- Cursor en prisma: blanco por dentro, borde de prisma; se transforma con el contenido ---------- */
-:root { --prism-v: linear-gradient(180deg, var(--p1) 0%, var(--p2) 18%, var(--p3) 36%, var(--p4) 53%, var(--p5) 70%, var(--p6) 85%, var(--p7) 100%); }
+:root { --prism-v: linear-gradient(180deg, var(--p1) 0%, var(--p2) 20%, var(--p3) 40%, var(--p4) 60%, var(--p5) 80%, var(--p6) 100%); }
 .lb-cursor__dot, .lb-cursor__dot.is-on {
   border: 1.5px solid transparent;
   background: linear-gradient(#FFFFFF, #FFFFFF) padding-box, var(--prism) border-box;
@@ -552,3 +552,52 @@ main.is-short ~ .dots, .is-short + .dots { display: none; }
 /* Hueco de un vídeo que falta (solo en local, npm run dev) */
 .craft__slot { display: flex; align-items: center; justify-content: center; padding: 16px; text-align: center; overflow-wrap: anywhere; border: 1px dashed var(--line-strong); border-radius: 2px; color: var(--muted); text-transform: none; letter-spacing: 0; }
 /* Etapas alternas: la pieza principal (2/3) se apoya a la derecha */
+
+/* ---------- Timelines (Figma Playground, 10 Dic 2026) ----------
+   Experience y About: sin líneas de prisma entre filas; un punto por hito y una línea vertical fina que los une. */
+.experience { gap: 100px; }
+.experience .job {
+  position: relative; background-image: none !important; padding-block: 0;
+  grid-template-columns: 160px 48px minmax(0, 1fr); gap: 0;
+}
+.experience .job__years { padding-top: 12px; color: var(--paper); }
+.experience .job__dot { position: relative; }
+.experience .job__dot::before {
+  content: ''; position: absolute; left: 0; top: 16px; width: 10px; height: 10px; border-radius: 50%; background: #f4f4f5;
+}
+.experience .job:not(:last-child)::after {
+  content: ''; position: absolute; left: 164.5px; top: 21px; bottom: -100px; width: 1px; background: rgba(244, 244, 245, 0.14);
+}
+.experience .job__body { display: flex; flex-direction: column; gap: 16px; max-width: 1040px; }
+.experience .job__head h3 { font-family: var(--serif); font-weight: 400; letter-spacing: -0.01em; }
+.experience .job__role { color: #f4f4f5; font-weight: 400; }
+.experience .job__body .body { color: #bdb9b3; max-width: 617px; }
+@media (max-width: 900px) {
+  .experience .job { grid-template-columns: 26px minmax(0, 1fr); row-gap: 6px; }
+  .experience .job__years { grid-column: 2; grid-row: 1; padding-top: 0; }
+  .experience .job__dot { grid-column: 1; grid-row: 1; }
+  .experience .job__dot::before { top: 4px; }
+  .experience .job__body { grid-column: 2; grid-row: 2; }
+  .experience { gap: 64px; }
+  .experience .job:not(:last-child)::after { left: 4.5px; top: 9px; bottom: -64px; }
+}
+
+.about__rows { gap: 24px; }
+.about__rows > div {
+  position: relative; display: flex; flex-direction: column; gap: 8px;
+  padding: 0 0 0 32px; background-image: none !important;
+}
+.about__rows > div::before {
+  content: ''; position: absolute; left: 0; top: 3px; width: 8px; height: 8px; border-radius: 50%; background: var(--ink);
+}
+.about__rows > div:not(:last-child)::after {
+  content: ''; position: absolute; left: 3.5px; top: 7px; bottom: -24px; width: 1px; background: rgba(20, 20, 22, 0.16);
+}
+.about__rows dt { padding-top: 0; }
+.about__rows dd { font-weight: 400; }
+.facts .fact { background-image: none !important; padding-top: 0; }
+.facts .fact dd { font-weight: 400; font-size: 17px; letter-spacing: 0; }
+.section--accent .about .lead { color: var(--body); }
+
+/* Experiments: subtítulo en mono */
+.lab__head .lab__lead { font-family: var(--mono); }

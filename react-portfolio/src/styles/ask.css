@@ -1,76 +1,149 @@
 /* =========================================================
-   Ask Laura (AskLaura.tsx)
-   Panel lateral en escritorio, pantalla completa en móvil.
-   Mismo sistema que el resto: negro, blanco, lila solo como relleno.
+   Ask Laura (AskLaura.tsx, 25 Dic 2026)
+   Panel lateral que empuja la página en escritorio; pantalla completa en móvil.
+   Sistema del sitio: blanco y negro, la prisma solo como línea de 1 px, Libertinus en el saludo,
+   Roboto para leer, Roboto Mono para etiquetas. Radio 2 px. Sin sombras.
    ========================================================= */
 
-.ask-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); border: 1.5px solid var(--ink); flex-shrink: 0; }
+:root { --ask-w: 400px; }
 
-/* Botón en la cabecera (escritorio) */
-.nav__ask { display: inline-flex; align-items: center; gap: 8px; padding: 0; border: 0; background: none; cursor: pointer; }
-
-/* Botón flotante: solo en móvil, donde la cabecera no tiene enlaces */
-.ask-fab {
-  position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 60;
-  display: none; align-items: center; gap: 10px; min-height: 48px; padding: 0 20px;
-  border: 1.5px solid var(--ink); border-radius: 999px; background: var(--paper); color: var(--ink);
-  font-family: var(--display); font-size: 16px; font-weight: 700; cursor: pointer;
-  box-shadow: 0 10px 24px rgba(14, 14, 12, 0.16);
+/* ---------- Botón flotante (25 Dic 2026): abajo a la derecha, blanco con la línea prisma, destello de IA y "Ask Laura" en mono ---------- */
+.ask-btn {
+  position: fixed; right: max(24px, env(safe-area-inset-right)); bottom: max(24px, env(safe-area-inset-bottom)); z-index: 60;
+  display: inline-flex; align-items: center; height: 44px; min-width: 44px; padding: 0 12px;
+  border: 1px solid transparent; border-radius: 2px; cursor: pointer; color: var(--ink);
+  background: linear-gradient(var(--paper), var(--paper)) padding-box, var(--prism) border-box;
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
+  transition: background 0.18s, color 0.18s, padding 0.32s cubic-bezier(0.16, 1, 0.3, 1);
 }
-@media (max-width: 860px) { .ask-fab { display: inline-flex; } }
+/* Como el botón principal del sistema: al pasar por encima se rellena de negro */
+.ask-btn:hover, .ask-btn:focus-visible { background: linear-gradient(var(--ink), var(--ink)) padding-box, var(--prism) border-box; color: var(--paper); }
+@media (max-width: 700px) { .ask-btn { right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); } }
+.ask-btn__mark { display: block; flex-shrink: 0; overflow: visible; fill: currentColor; }
+/* Al pasar por encima o con el chat abierto, la estrella pequeña gira y crece un poco */
+.ask-btn__small { transform-box: fill-box; transform-origin: center; transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1); }
+.ask-btn__big { transform-box: fill-box; transform-origin: center; transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1); }
+.ask-btn:hover .ask-btn__small, .ask-btn:focus-visible .ask-btn__small, .ask-btn[aria-expanded='true'] .ask-btn__small { transform: rotate(90deg) scale(1.25); }
+.ask-btn:hover .ask-btn__big, .ask-btn:focus-visible .ask-btn__big, .ask-btn[aria-expanded='true'] .ask-btn__big { transform: scale(1.08); }
+@media (prefers-reduced-motion: reduce) { .ask-btn__small, .ask-btn__big { transition: none; } }
+/* Solo el icono; al pasar por encima (o con el foco del teclado) se abre el texto "Ask Laura LLM" */
+.ask-btn__txt {
+  white-space: nowrap; overflow: hidden; max-width: 0; opacity: 0; margin-left: 0;
+  transition: max-width 0.32s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s, margin-left 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.ask-btn:hover, .ask-btn:focus-visible { padding-right: 16px; }
+.ask-btn:hover .ask-btn__txt, .ask-btn:focus-visible .ask-btn__txt { max-width: 160px; opacity: 1; margin-left: 10px; }
+@media (prefers-reduced-motion: reduce) { .ask-btn, .ask-btn__txt { transition: none; } }
 
+/* ---------- Panel ---------- */
 .ask {
-  position: fixed; top: var(--header-h); right: 0; bottom: 0; z-index: 70;
-  width: min(440px, 100vw); display: flex; flex-direction: column;
-  background: var(--paper); color: var(--ink); border-left: 1px solid var(--line-strong);
-  box-shadow: -24px 0 48px rgba(14, 14, 12, 0.10);
+  position: fixed; top: 0; right: 0; bottom: 0; z-index: 70;
+  width: var(--ask-w); display: flex; flex-direction: column;
+  background: var(--lb-paper-inset, #f4f4f5); color: var(--ink);
+  /* Línea prisma vertical a la izquierda */
+  border-left: 1px solid transparent;
+  border-image: var(--prism-v) 1;
 }
 .ask[hidden] { display: none; }
+
+/* Escritorio: la página se aparta (no se tapa) */
+@media (min-width: 861px) {
+  html.ask-open body { margin-right: var(--ask-w); }
+  html.ask-open .dots { right: calc(20px + var(--ask-w)); }
+}
+/* Móvil: pantalla completa */
 @media (max-width: 860px) {
-  .ask { top: 0; width: 100vw; border-left: 0; box-shadow: none; }
+  .ask { left: 0; width: auto; border-left: 0; }
   .ask-open body { overflow: hidden; }
 }
 
-.ask__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 18px 20px; border-bottom: 1px solid var(--line); }
-.ask__title { display: flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
-.ask__sub { font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); line-height: 1.5; }
-.ask__actions { display: flex; align-items: center; gap: 4px; }
-.ask__icon { min-width: 40px; min-height: 40px; padding: 0 10px; border: 0; border-radius: 999px; background: transparent; cursor: pointer; font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; }
-.ask__icon:hover { background: var(--soft); }
-.ask__icon:disabled { opacity: 0.4; cursor: default; }
-
-.ask__list { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 20px; display: flex; flex-direction: column; gap: 16px; }
-
-.ask__empty { display: flex; flex-direction: column; gap: 22px; }
-.ask__hello { font-size: 20px; font-weight: 700; line-height: 1.3; letter-spacing: -0.02em; }
-.ask__suggest { display: flex; flex-direction: column; gap: 8px; }
-.ask__suggest button {
-  width: 100%; text-align: left; padding: 12px 14px; border: 1.5px solid var(--ink); border-radius: var(--radius-s);
-  background: var(--paper); font-size: 15px; font-weight: 600; line-height: 1.35; cursor: pointer; transition: background 0.15s;
+.ask__head {
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  height: var(--header-h); padding: 0 12px 0 20px; flex-shrink: 0;
 }
-.ask__suggest button:hover { background: var(--accent); }
+.ask__title { margin: 0; font-family: var(--mono); font-size: 11px; font-weight: 400; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink); }
+.ask__actions { display: flex; align-items: center; }
+.ask__icon {
+  display: grid; place-items: center; width: 40px; height: 40px; padding: 0;
+  border: 0; border-radius: 2px; background: transparent; color: var(--ink); cursor: pointer;
+}
+.ask__svg { display: block; flex-shrink: 0; }
+.ask__icon:hover { background: rgba(17, 17, 17, 0.06); }
+.ask__icon:disabled { opacity: 0.3; cursor: default; background: transparent; }
 
-.ask__msg { max-width: 92%; font-size: 16px; line-height: 1.55; }
+.ask__list {
+  flex: 1; overflow-y: auto; overscroll-behavior: contain;
+  padding: 8px 20px 20px; display: flex; flex-direction: column; gap: 18px;
+}
+
+/* Sin conversación: el saludo y las sugerencias se apoyan abajo, junto al campo */
+.ask__empty { margin-top: auto; display: flex; flex-direction: column; gap: 10px; }
+.ask__hello { margin: 0; font-family: var(--serif); font-size: 30px; line-height: 1.1; letter-spacing: -0.015em; color: var(--ink); }
+.ask__note { margin: 0 0 8px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; line-height: 1.6; color: var(--muted); }
+
+/* Preguntas (sugeridas y para seguir): una línea cada una, con ↳ */
+.ask__follow { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.ask__follow button {
+  display: flex; gap: 8px; width: 100%; padding: 6px 0; border: 0; background: none; text-align: left; cursor: pointer;
+  font-family: var(--display); font-size: 15px; line-height: 1.4; color: var(--muted); transition: color 0.18s;
+}
+.ask__follow button .ask__svg { margin-top: 3px; }
+.ask__follow button:hover, .ask__follow button:focus-visible { color: var(--ink); }
+
+/* Mensajes */
+.ask__msg { font-family: var(--display); font-size: 16px; line-height: 1.6; }
+.ask__msg p { margin: 0; }
 .ask__msg p + p, .ask__msg p + ul, .ask__msg ul + p { margin-top: 10px; }
-.ask__msg ul { list-style: disc; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
-.ask__msg a { font-weight: 600; text-underline-offset: 3px; }
-.ask__msg--user { align-self: flex-end; padding: 10px 14px; border-radius: 14px 14px 4px 14px; background: var(--accent); border: 1.5px solid var(--ink); font-weight: 600; }
-.ask__msg--assistant { align-self: flex-start; color: var(--body); }
-.ask__msg--assistant strong { color: var(--ink); }
+.ask__msg ul { margin: 0; list-style: disc; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+.ask__msg a { color: inherit; text-underline-offset: 3px; }
+.ask__msg--user { align-self: flex-end; max-width: 85%; padding: 10px 14px; border-radius: 2px; background: var(--paper); color: var(--ink); }
+.ask__msg--assistant { align-self: stretch; color: var(--body); display: flex; flex-direction: column; gap: 14px; }
+.ask__msg--assistant > p + p, .ask__msg--assistant > p + ul, .ask__msg--assistant > ul + p { margin-top: 0; }
+.ask__msg--assistant strong { color: var(--ink); font-weight: 500; }
+
+/* Tarjeta de un caso: la imagen de Selected work y "Título / Estado" debajo */
+.ask__card { display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: var(--ink); }
+.ask__card-media { display: block; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 2px; background: var(--paper); }
+.ask__card-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ask__card-meta { font-family: var(--display); font-size: 14px; line-height: 1.4; }
+.ask__card-status { color: var(--muted); }
+.ask__card:hover .ask__card-meta > span:first-child, .ask__card:focus-visible .ask__card-meta > span:first-child {
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
+}
 
 /* Tres puntos mientras llega la primera palabra */
 .ask__typing { display: inline-flex; gap: 5px; padding: 6px 0; }
-.ask__typing i { width: 7px; height: 7px; border-radius: 50%; background: var(--ink); opacity: 0.25; animation: ask-dot 1.1s infinite ease-in-out; }
+.ask__typing i { width: 6px; height: 6px; border-radius: 50%; background: var(--ink); opacity: 0.25; animation: ask-dot 1.1s infinite ease-in-out; }
 .ask__typing i:nth-child(2) { animation-delay: 0.15s; }
 .ask__typing i:nth-child(3) { animation-delay: 0.3s; }
-@keyframes ask-dot { 50% { opacity: 1; transform: translateY(-3px); } }
+@keyframes ask-dot { 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .ask__typing i { animation: none; opacity: 0.5; } }
 
-.ask__form { display: flex; align-items: flex-end; gap: 10px; padding: 14px 16px max(14px, env(safe-area-inset-bottom)); border-top: 1px solid var(--line); }
-.ask__form textarea {
-  flex: 1; min-height: 44px; max-height: 140px; resize: none; field-sizing: content;
-  padding: 10px 14px; border: 1.5px solid var(--ink); border-radius: 22px;
-  font: inherit; font-size: 16px; line-height: 1.4; color: var(--ink); background: var(--paper);
+/* Campo: blanco sobre el gris del panel, con la flecha de enviar dentro */
+.ask__form {
+  position: relative; display: flex; align-items: flex-end; flex-shrink: 0;
+  margin: 0 16px max(16px, env(safe-area-inset-bottom));
 }
-.ask__form textarea:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-.ask__form .pill:disabled { opacity: 0.4; cursor: default; }
-.ask__form .pill:disabled:hover { background: var(--ink); color: var(--paper); }
+.ask__form textarea {
+  flex: 1; min-height: 48px; max-height: 140px; resize: none; field-sizing: content;
+  padding: 13px 52px 13px 14px; border: 1px solid transparent; border-radius: 2px;
+  background: linear-gradient(var(--paper), var(--paper)) padding-box, linear-gradient(rgba(17, 17, 17, 0.12), rgba(17, 17, 17, 0.12)) border-box;
+  font-family: var(--display); font-size: 16px; line-height: 1.4; color: var(--ink);
+}
+.ask__form textarea:focus { outline: none; background: linear-gradient(var(--paper), var(--paper)) padding-box, var(--prism) border-box; }
+.ask__form textarea::placeholder { color: var(--muted); }
+.ask__send {
+  position: absolute; right: 6px; bottom: 6px; display: grid; place-items: center; width: 36px; height: 36px; padding: 0;
+  border: 0; border-radius: 2px; background: var(--ink); color: var(--paper); cursor: pointer;
+}
+.ask__send:disabled { background: rgba(17, 17, 17, 0.12); color: var(--muted); cursor: default; }
+
+
+/* Móvil: el botón flotante tapaba "Download CV" al pie del hero. El hero deja sitio debajo */
+@media (max-width: 700px) {
+  .hero-say .hero-say__stage { padding-bottom: max(84px, calc(68px + env(safe-area-inset-bottom))); }
+}
+
+/* Sobre el botón flotante: la mano normal y sin la etiqueta del cursor propio, para no tapar "Ask Laura LLM" */
+html .ask-btn, html .ask-btn * { cursor: pointer !important; }
+html:has(.ask-btn:hover) :is(.lb-rest, .lb-cursor) { visibility: hidden; }

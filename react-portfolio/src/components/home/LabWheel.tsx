@@ -5,7 +5,7 @@ import '../../styles/lab-wheel.css';
 /*
   Having fun with AI: una ruleta. Las tarjetas van por fuera de un cilindro que gira sobre su eje vertical;
   la de delante se ve entera y las vecinas asoman a los lados, giradas y más tenues (Laura, 26 Nov 2026).
-  · Cada pocos segundos gira una tarjeta, despacio, y aparece la siguiente. Se para con el ratón encima,
+  · Cada 5 s gira una tarjeta hacia la derecha, despacio, y aparece la siguiente. Se para con el ratón encima,
     al arrastrar y fuera de pantalla.
   · Sin botones: se arrastra (ratón o dedo), con el gesto horizontal del trackpad o con ← → con el foco.
   · No tiene fin. Si hay pocas tarjetas se repiten para cerrar el cilindro; las copias quedan ocultas
@@ -15,7 +15,8 @@ import '../../styles/lab-wheel.css';
 */
 
 const MIN_SLOTS = 16; // huecos en el cilindro (16 → 22,5° entre tarjetas): la curva llena todo el ancho
-const HOLD = 4200;    // ms que se queda quieta cada tarjeta antes de girar sola
+const TURN = 1100;    // ms que dura cada giro solo
+const HOLD = 5000 - TURN; // quieta hasta completar 5 s por tarjeta (Laura, 10 Dic 2026: cada 5 s, hacia la derecha)
 
 export default function LabWheel({ count, children, label }: {
   count: number; label: string;
@@ -95,7 +96,8 @@ export default function LabWheel({ count, children, label }: {
     const id = window.setInterval(() => {
       const now = performance.now();
       if (!visible || hold.current || drag.current.on || document.hidden) { last.current = now; return; }
-      if (now - last.current > HOLD) settle(Math.round(posRef.current) + 1, 1100);
+      // Hacia la derecha: la tarjeta de delante sale por la derecha y entra la de su izquierda
+      if (now - last.current > HOLD) settle(Math.round(posRef.current) - 1, TURN);
     }, 200);
     return () => { clearInterval(id); io.disconnect(); };
   }, [reduced, settle]);
@@ -160,9 +162,10 @@ export default function LabWheel({ count, children, label }: {
           const fade = Math.max(0, Math.min(1, (2.9 - far) / 0.6)) * (1 - 0.22 * Math.min(2.5, far));
           const copy = j >= count;
           return (
-            // Las originales siempre se leen y se alcanzan con Tab (al recibir el foco, la ruleta la trae delante);
-            // solo las copias quedan fuera
-            <div key={j} className="lab-wheel__card" aria-hidden={copy || undefined} inert={copy || undefined}
+            // Las originales siempre se leen y se alcanzan con Tab (al recibir el foco, la ruleta la trae delante).
+            // Las copias quedan fuera de lectores de pantalla y de Tab, pero SÍ se pueden clicar: al girar, una copia
+            // llega delante y es idéntica (antes eran inert y el clic no hacía nada; Laura, 17 Dic 2026)
+            <div key={j} className="lab-wheel__card" aria-hidden={copy || undefined}
               onFocus={copy ? undefined : () => { if (Math.abs(rel) > 0.01) settle(posRef.current + rel, 500); }}
               style={{
                 width: size.w,

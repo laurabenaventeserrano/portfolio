@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link, Outlet, useLocation } from 'react-router-dom';
-import { LINKS, ROUTES } from '../content/site';
+import { LINKS, ROUTES, WORK_COUNT } from '../content/site';
 import { CRAFT } from '../content/craft';
+import { ENGINEERING } from '../content/engineering';
 import { useScrollProgress, useSeo } from '../lib/hooks';
 import JellyLogo from './JellyLogo';
 import CursorLabel from './CursorLabel';
@@ -25,11 +26,12 @@ function Logo() {
    la meta de cada destino en mono y una línea de prisma que se dibuja al pasar por encima. */
 const MENU = [
   { label: 'Home', meta: 'Start', hash: '#hero' },
-  { label: 'Selected work', meta: '05 cases', hash: '#work' },
-  ...(CRAFT.length ? [{ label: 'Craft', meta: 'Up close', hash: '#craft' }] : []),
+  { label: 'Selected work', meta: WORK_COUNT, hash: '#work' },
+  ...(CRAFT.length ? [{ label: 'Craft and Design System', meta: 'Up close', hash: '#craft' }] : []),
+  ...(ENGINEERING.length ? [{ label: 'Engineering and tools', meta: 'Plugins and tools', hash: '#engineering' }] : []),
   { label: 'Experience', meta: 'Wolters Kluwer · frog', hash: '#experience' },
   { label: 'About', meta: 'Laura', hash: '#about' },
-  { label: 'Having fun with AI', meta: 'The lab', hash: '#lab' },
+  { label: 'Experiments', meta: 'The lab', hash: '#lab' },
 ];
 
 interface HeaderProps { short: boolean; onShort: (v: boolean) => void; sound: boolean; onSound: () => void }
@@ -106,7 +108,7 @@ function Contact() {
           </div>
           <div className="contact__bottom">
             <Logo />
-            <span className="mono-s muted">Laura Benavente · Design Engineer</span>
+            <span className="mono-s muted">Laura Benavente · Product Design Engineer</span>
           </div>
         </footer>
       </div>

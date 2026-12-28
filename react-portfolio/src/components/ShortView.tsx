@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { EXPERIENCE, LINKS, WORK } from '../content/site';
+import { EXPERIENCE, LINKS, WORK, WORK_COUNT } from '../content/site';
 
 /*
   Versión corta: todo el portfolio en una sola pantalla.
@@ -23,7 +23,7 @@ export default function ShortView() {
         </div>
 
         <div className="short__side">
-          <p className="short__label">Selected work · {String(WORK.length).padStart(2, '0')} cases</p>
+          <p className="short__label">Selected work · {WORK_COUNT}</p>
           <ol className="short__work">
             {WORK.map((w) => (
               <li key={w.num}>

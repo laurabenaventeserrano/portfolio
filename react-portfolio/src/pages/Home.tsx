@@ -6,7 +6,9 @@ import LabSection from '../components/home/LabSection';
 import QuietHero from '../components/home/QuietHero';
 import CraftSection from '../components/home/CraftSection';
 import { CRAFT } from '../content/craft';
-import { ABOUT_ROWS, CATEGORIES, EXPERIENCE, FACTS, WORK, type Category } from '../content/site';
+import { ENGINEERING } from '../content/engineering';
+import EngineeringSection from '../components/home/EngineeringSection';
+import { ABOUT_ROWS, EXPERIENCE, FACTS, WORK, WORK_COUNT } from '../content/site';
 import { useActiveSection } from '../lib/hooks';
 import { useHomeStory } from '../motion/useHomeStory';
 import type { FieldOptions } from '../lib/particles';
@@ -15,21 +17,10 @@ const LAB_FIELD: FieldOptions = { count: 420, theme: 'dark', seed: 61, fade: 0.5
 
 const DOTS: [string, string][] = [
   ['hero', 'Hero'], ['experience', 'Experience'], ['work', 'Work'],
-  ...(CRAFT.length ? [['craft', 'Craft'] as [string, string]] : []),
+  ...(CRAFT.length ? [['craft', 'Craft and Design System'] as [string, string]] : []),
+  ...(ENGINEERING.length ? [['engineering', 'Engineering and tools'] as [string, string]] : []),
   ['about', 'About'], ['lab', 'Playground'], ['contact', 'Contact'],
 ];
-
-/* Filtro de Selected work: las cuatro categorías, Craft incluida */
-function WorkFilter({ value, onChange }: { value: Category | null; onChange: (c: Category | null) => void }) {
-  return (
-    <div className="switch work-filter" role="group" aria-label="Filter the work by category">
-      <button type="button" className="switch__opt" aria-pressed={value === null} onClick={() => onChange(null)} data-cursor="Show all">All</button>
-      {CATEGORIES.map((c) => (
-        <button key={c} type="button" className="switch__opt" aria-pressed={value === c} onClick={() => onChange(c)} data-cursor="Filter">{c}</button>
-      ))}
-    </div>
-  );
-}
 
 function SectionDots() {
   const active = useActiveSection(DOTS.map((d) => d[0]));
@@ -51,10 +42,9 @@ function SectionDots() {
 
 export default function Home() {
   useHomeStory();
-  const [category, setCategory] = useState<Category | null>(null);
   // Un vídeo que no existe o no carga deja la imagen en su lugar
   const [noVideo, setNoVideo] = useState<Set<string>>(new Set());
-  const work = category ? WORK.filter((w) => w.categories.includes(category)) : WORK;
+  const work = WORK;
 
   return (
     <>
@@ -71,17 +61,18 @@ export default function Home() {
               <Kicker>Experience</Kicker>
               <h2 id="experience-title" className="h-l balance">8+ years designing complex digital products.</h2>
             </div>
-            <p className="mono-s muted">B2B SaaS · Financial software · Consumer technology</p>
+            <p className="mono-s">B2B SaaS · Financial software · Consumer technology</p>
           </div>
           <ol className="experience">
             {EXPERIENCE.map((e) => (
               <li key={e.company} className="job">
                 <span className="job__years mono-s">{e.years}</span>
-                <div className="job__head">
-                  <h3 className="h-m">{e.company}</h3>
-                  <p className="job__role">{e.role}</p>
-                </div>
-                <div className="stack gap-16">
+                <span className="job__dot" aria-hidden="true" />
+                <div className="job__body">
+                  <div className="job__head">
+                    <h3 className="h-m">{e.company}</h3>
+                    <p className="job__role">{e.role}</p>
+                  </div>
                   <p className="body">{e.text}</p>
                   <Tags items={e.tags} />
                 </div>
@@ -96,18 +87,15 @@ export default function Home() {
         <div className="container stack gap-48">
           <div className="sec-head">
             <div className="sec-head__main">
-              <Kicker>Work · 05 cases</Kicker>
+              <Kicker>Work · {WORK_COUNT}</Kicker>
               <h2 id="work-title" className="h-xl">Selected work</h2>
             </div>
             <p className="mono-s muted">Wolters Kluwer · Adsolut · frog / Telefónica</p>
           </div>
 
-          <WorkFilter value={category} onChange={setCategory} />
-          <p className="sr-only" aria-live="polite">{category ? `${work.length} ${work.length === 1 ? 'case' : 'cases'} in ${category}` : ''}</p>
-
-          <div className="tiles">
+          <div className="tiles tiles--weighted">
             {work.map((w) => (
-              <Link key={w.to} to={w.to} className="tile" data-cursor={w.cursor ?? 'Explore'}>
+              <Link key={w.to} to={w.to} className={`tile tile--${w.size ?? 'small'}`} data-cursor={w.cursor ?? 'Explore'}>
                 <div className="tile__media">
                   {w.video && !noVideo.has(w.to)
                     ? <Video src={w.video} poster={w.img} label={w.alt} onError={() => setNoVideo((f) => new Set(f).add(w.to))} />
@@ -134,6 +122,9 @@ export default function Home() {
 
       {/* CRAFT: galería de vídeos e imágenes (src/content/craft.ts) */}
       <CraftSection />
+
+      {/* ENGINEERING AND TOOLS: plugins, MCP y skills (src/content/engineering.ts) */}
+      <EngineeringSection />
 
       {/* ABOUT */}
       <section id="about" className="section section--accent" aria-labelledby="about-title">
