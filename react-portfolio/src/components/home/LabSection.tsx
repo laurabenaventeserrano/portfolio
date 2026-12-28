@@ -64,11 +64,11 @@ export default function LabSection() {
     <section id="lab" className="section section--accent" aria-labelledby="lab-title">
       <div className="container lab">
         <div className="lab__head">
-          <h2 id="lab-title" className="h-xl">Experiments</h2>
-          <p className="lead lab__lead">Small experiments. Working prototypes.</p>
+          <h2 id="lab-title" className="h-xl">Creative Coding</h2>
+          <p className="lead lab__lead">Visit my Instagram account @havingfunwithAI_</p>
           <a href={LINKS.instagram} className="text-link">@havingfunwithai_ ↗</a>
         </div>
-        <LabWheel count={PASSES.length} label="Experiments">
+        <LabWheel count={PASSES.length} label="Creative Coding">
           {(i, wasDrag, copy, near) => {
             const p = PASSES[i];
             return (

@@ -31,7 +31,7 @@ const MENU = [
   ...(ENGINEERING.length ? [{ label: 'Engineering and tools', meta: 'Plugins and tools', hash: '#engineering' }] : []),
   { label: 'Experience', meta: 'Wolters Kluwer · frog', hash: '#experience' },
   { label: 'About', meta: 'Laura', hash: '#about' },
-  { label: 'Experiments', meta: 'The lab', hash: '#lab' },
+  { label: 'Creative Coding', meta: 'The lab', hash: '#lab' },
 ];
 
 interface HeaderProps { short: boolean; onShort: (v: boolean) => void; sound: boolean; onSound: () => void }
