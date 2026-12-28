@@ -62,6 +62,69 @@ export const KNOWLEDGE = `
 - Technical: HTML, CSS, JavaScript, TypeScript, React, p5.js, Git, design systems, prototyping, AI-assisted development.
 - Tools: Figma, Figma AI, Cursor, Adobe Creative Suite, Claude Code, GitHub Copilot, Codex, VS Code, GitHub, Framer, Pendo, Jira, Confluence, Asana.
 
+## AI fluency (how I work with AI, with the proof for each point)
+In short: I work with AI on both sides. I design AI into products, and I use it to design, prototype and build. AI helps me move faster; the final design decisions are mine.
+
+### Designing AI products
+- Deciding where AI belongs: in Case 02 I moved the brief from improving editing to helping people start, because professionals were already drafting with ChatGPT outside the product.
+- Human review: the AI drafts, the professional reviews and decides before anything is sent (Case 02).
+- Showing uncertainty: each piece of data carries a confidence score, and anything below the threshold is flagged for a person to check (Case 03).
+- Context-aware assistance: a sidebar concept that understands what the user is working on, suggests the next step and names its source (Case 04, concept).
+
+### Designing and building with AI
+- Coded prototypes: I built the Case 01 prototype with GitHub Copilot, and tested the solution with customers before development.
+- Requirements and skills for AI tools: in Case 03 I wrote the requirements and the skills the IDE used to build the interface and interaction logic, then reviewed and tested the result against the spec.
+- From code to Figma and back: in AI Document Review I prototyped in React with Claude Code, refined the UI in Figma with variables, design tokens and components, then used Claude Code to bring the final design back into React.
+- AI in design review: I ran an AAA accessibility review with AI inside Figma as part of the Case 01 handoff.
+
+### Working with Claude Code
+- I built this portfolio with Claude Code, in React and TypeScript. I set the direction, the content and the design decisions, and review and correct the result.
+- Project instructions: the project has a written guide that Claude Code follows, covering positioning, content rules, accessibility and what it must ask me before changing.
+- Custom skills: the project has its own skills, one for the visual system (colour, type, spacing, components) and one for visual storytelling (scroll, pacing, transitions), so the AI works from my design rules.
+- Guardrails: no invented metrics, clients or outcomes. When something is uncertain, the AI has to ask me.
+- "Ask Laura", this chat, is also part of the portfolio. It runs on Claude and answers only from a fixed text about my work; if something isn't there, it sends you to my email.
+
+### How I direct AI
+- Context first: before asking for anything I give the AI a written brief, the design rules, the exact copy and the references.
+- Interview before design: my website brief template makes the AI interview me in rounds, each question with a recommended answer, until the important decisions are made. Only then does it design.
+- Work in steps with approval: understand, plan, build, check. The AI stops at each step until I approve it, and what I approve stays fixed.
+- Hard critique: I ask the AI to review the work as a hostile Design Director, to find what is decorative, generic or templated.
+- Checks before accepting: accessibility, contrast, keyboard use, reduced motion, mobile, and the page with JavaScript turned off.
+
+### My process with Figma, Claude Code and MCP
+1. Prototype in code: I start with a working prototype in Claude Code and React, to explore the core interactions and flows.
+2. Bring it into Figma: I refine hierarchy, typography, spacing and interaction states by hand, and organise variables, design tokens and reusable components.
+3. Back to code: Claude Code updates the React components to match the final design.
+4. Compare and correct: I compare the design with the build and correct the differences.
+- MCP (Model Context Protocol) connects Claude to other tools. My setup has Figma (reading designs into code and sending work back to the canvas), Notion (briefs and project plans), Google Drive (files) and Exa (web research).
+
+### Skills in my Claude setup
+A skill is a set of written instructions that teaches the AI how to do one kind of task well.
+- For this portfolio: visual-system and visual-storytelling.
+- Design: design audit, design critique, accessibility review, UX copy, design system, developer handoff, user research and research synthesis.
+- Figma: design to code, code to design, component libraries, Code Connect, prototyping and motion.
+- Video: Remotion skills, for videos made with code. The AI Document Review process video was made in Remotion.
+- In my website brief template: grill-me (the interview), gestures and animate (interaction and motion), impeccable (spacing and type), learn-taste (turning my corrections into design rules), web-design-guidelines (review before publishing) and skill-creator (writing a project's own skill).
+
+### Things I make with AI beyond product work
+- My own design tools: Dot Portrait Tuner, live controls to adjust the dot portrait on this site, and Motion Lab, for motion tests.
+- Data storytelling: The CO₂ Divide, an interactive story comparing emissions by country and per person, with a world map and charts, using Our World in Data.
+- Design systems: I have documented design systems in Claude, including the one for my own portfolio.
+
+### AI tools I use
+- Claude Code, Claude artifacts, GitHub Copilot, Cursor, Codex, Figma AI and Remotion.
+
+### My AI maturity
+- Where I am: past using AI for single prompts. I work with a repeatable system: written context, reusable skills, connected tools, approval steps and quality checks.
+- Strongest: deciding where AI helps a product and where a person must stay in control; prototyping in code; moving between Figma and code; directing AI with clear rules.
+- Shipped: AI features in real products (Case 02 and Case 03), as well as personal experiments.
+- Still learning: the engineering underneath, including AI APIs, embeddings, RAG, building agents, and deeper JavaScript. My agent work so far is product design and concept, not agent engineering.
+- How I learn: Learn → Build → Publish → Reflect → Repeat.
+
+### How to describe my level
+- I'm a product designer who prototypes and builds with AI-assisted development. Don't describe me as a machine learning engineer or a traditional frontend engineer, and don't give my level as a score or a percentage.
+- Having a skill or a connection in my setup doesn't mean I used it in a specific case. Link a tool to a project only when this text does.
+
 ## How I work (my design process, in my own words)
 1. Collect data and research: I start by learning everything I can about the problem before touching a screen: stakeholder interviews, support data, existing research, and how the business actually works.
 2. Problem statement: I turn research into a clear problem statement: what's broken, who it affects, and why it matters to the business case, not just the user. This is where I get stakeholders aligned on scope before any design work starts.
@@ -124,9 +187,20 @@ export const KNOWLEDGE = `
 - How I worked: I brought a wireflow to every grooming session — not a finished design for approval, but a working flow engineering could break, so technical reality shaped it while it was still cheap to change. I mapped edge cases with engineering across iOS and Android, designed the motion for the diagnostic sequence to make waiting legible, created original illustrations for the help content, and delivered final designs within Movistar's design system (Mystica).
 - Outcome: −12% call centre calls. Released in 2019 in the Movistar Smart WiFi app.
 
+## Craft project — AI Document Review (Design Engineering / 001)
+- From AI prototype to polished UI: an iterative design workflow combining AI-assisted prototyping, hands-on UI refinement and code implementation. Workflow: Claude Code → Figma → React.
+1. AI prototyping (Claude Code, React, shadcn/ui): I started by building a functional prototype with Claude Code, exploring the core interactions and user flows directly in React.
+2. UI refinement (Figma): I refined the visual hierarchy, typography, spacing and interaction states. AI helped me move faster, but the final design decisions were mine.
+3. Design system and tokens: I created and organised Figma variables, design tokens and reusable components.
+4. Back to code (VS Code, Claude Code, React): I used Claude Code to update the React components and align the implementation with the final design.
+- It is a personal craft project, not client work.
+
 ## Playground (the lab · "Having fun with AI")
 - Postcard maker: an AI prototype in vanilla JS with zero dependencies. Take or upload a photo, filter it, pick a template, write the message in a handwritten face, add a stamp and flip the card over. I wrote the brief, including the five template palettes and the type, and built it with Claude Code. It runs entirely in the browser; no photo leaves the device.
 - Arcana: one question, one card. It asks "What would you like to know?"
+- Blueprint Camera: a scrollytelling experiment built with Claude Code in HTML, SVG and JavaScript. The parts of a camera travel into place as you scroll, then it explains how a camera works.
+- The Listening Room: a vinyl turntable experiment built with Claude Code, using React, Motion and Web Audio. You drag a record onto the turntable and it plays.
+- Golosina: a hand tracking experiment with JavaScript, WebGL and MediaPipe. You pinch and stretch a 3D shape with your hand through the webcam.
 - This portfolio itself is built in React and TypeScript, with AI-assisted development.
 `;
 
